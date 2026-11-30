@@ -36,6 +36,8 @@ import contextlib
 import hashlib
 import os
 import shutil
+import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -264,6 +266,11 @@ class Transcoder:
                 *args,
                 stdout=asyncio.subprocess.DEVNULL,
                 stderr=asyncio.subprocess.PIPE,
+                creationflags=(
+                    getattr(subprocess, 'CREATE_NO_WINDOW', 0x08000000)
+                    if sys.platform == 'win32'
+                    else 0
+                ),
             )
             try:
                 _out, err = await asyncio.wait_for(

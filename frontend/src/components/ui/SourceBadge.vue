@@ -45,9 +45,9 @@ const SOURCES = {
       'border-src-soundcloud/25 bg-src-soundcloud/15 text-src-soundcloud',
   },
   slskd: {
-    label: 'slskd',
-    icon: 'share',
-    classes: 'border-src-slskd/25 bg-src-slskd/15 text-src-slskd',
+    label: 'SOULSEEK',
+    icon: 'soulseek',
+    classes: 'border-cyan/40 bg-cyan/12 text-cyan',
   },
 }
 

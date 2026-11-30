@@ -35,7 +35,7 @@ function apply(theme) {
   document.documentElement.setAttribute('data-theme', theme)
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta)
-    meta.setAttribute('content', theme === 'dark' ? '#0b0c0e' : '#f6f7f8')
+    meta.setAttribute('content', theme === 'dark' ? '#07070a' : '#f6f7f8')
 }
 
 watch(resolved, apply, { immediate: true })

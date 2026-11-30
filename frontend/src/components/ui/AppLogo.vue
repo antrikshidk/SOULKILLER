@@ -3,14 +3,25 @@
     :width="size"
     :height="size"
     viewBox="0 0 28 28"
-    class="shrink-0"
+    class="shrink-0 drop-shadow-[0_0_8px_rgba(255,0,60,0.55)]"
     role="img"
-    aria-label="Downtify"
+    aria-label="SOULKILLER"
   >
-    <circle cx="14" cy="14" r="14" class="fill-accent" />
+    <polygon
+      points="4,1 24,1 27,4 27,24 24,27 4,27 1,24 1,4"
+      class="fill-[#07070a] stroke-[#ff003c]"
+      stroke-width="1.6"
+    />
     <path
-      d="M9.5 8.2c3-.3 6-.3 9 0v3.1h2.6c.4 0 .6.3.5.6-1.5 5-5.5 9-7 10.4a.9.9 0 0 1-1.2 0C11.9 20.9 7.9 16.9 6.4 11.9c-.1-.3.1-.6.5-.6h2.6z"
-      class="fill-bg"
+      d="M7 9h14l-2.5 3.5H11l5.5 4H7l2.5-3.5H16L10.5 9z"
+      class="fill-[#ff003c]"
+    />
+    <path
+      d="M7 19.5h14M19 6.5h3v3"
+      stroke="#00f0ff"
+      stroke-width="1.6"
+      stroke-linecap="square"
+      fill="none"
     />
   </svg>
 </template>

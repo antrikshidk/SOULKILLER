@@ -52,7 +52,35 @@
           :title="t('search.resultsFor', { query })"
           :subtitle="search.loading.value ? t('search.searching') : ''"
         />
-        <UiChips v-model="filter" :items="filters" />
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <UiChips v-model="filter" :items="filters" />
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              class="hud-badge flex h-8 items-center gap-2 border px-3 text-[11px] font-semibold transition-all"
+              :class="
+                soulseek.soulseekMode.value
+                  ? 'border-cyan bg-cyan/15 text-cyan hud-glow-cyan'
+                  : 'border-line-3 bg-surface-2 text-muted hover:border-cyan/60 hover:text-fg'
+              "
+              :aria-pressed="soulseek.soulseekMode.value"
+              title="Toggle Soulseek Lossless (sockseek.exe) as primary search puller"
+              @click="soulseek.soulseekMode.value = !soulseek.soulseekMode.value"
+            >
+              <AppIcon name="soulseek" :size="14" />
+              <span>SOULSEEK LOSSLESS // {{ soulseek.soulseekMode.value ? 'ON' : 'OFF' }}</span>
+            </button>
+            <button
+              type="button"
+              class="hud-badge flex h-8 items-center gap-1.5 border border-accent/50 bg-accent/10 px-3 text-[11px] font-semibold text-accent transition-colors hover:bg-accent hover:text-on-accent"
+              title="Pull this query straight from Soulseek in lossless FLAC"
+              @click="soulseek.pullQuery(query, 'song')"
+            >
+              <AppIcon name="download" :size="13" />
+              <span>PULL FLAC NOW</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <Transition name="reveal">
@@ -179,6 +207,7 @@ import ReleaseCard from '/src/components/search/ReleaseCard.vue'
 import SongRow from '/src/components/search/SongRow.vue'
 import { useSearch } from '/src/model/search'
 import { useLibrary } from '/src/model/library'
+import { useSoulseek } from '/src/model/soulseek'
 import { knownArtistPhoto } from '/src/lib/artistPhotoProxy'
 import { useI18n } from '/src/i18n'
 
@@ -186,6 +215,7 @@ const { t } = useI18n()
 const route = useRoute()
 const search = useSearch()
 const library = useLibrary()
+const soulseek = useSoulseek()
 const filter = ref('all')
 const recent = useLocalStorage('downtify-recent-searches', [])
 

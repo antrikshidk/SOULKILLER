@@ -60,8 +60,8 @@ router = APIRouter(
 
 #: Files one search or replace request may name.
 MAX_FILES = 50
-#: Searches run at once (each also holds an slskd parallel slot).
-SEARCH_PARALLEL = 2
+#: Searches run one at a time so slskd / Soulseek never throws 429 rate limits.
+SEARCH_PARALLEL = 1
 #: A search result older than this is searched again before replacing.
 SEARCH_TTL_SECONDS = 6 * 3600
 
@@ -76,6 +76,7 @@ _search_slots: Optional[asyncio.Semaphore] = None
 class Files(BaseModel):
     files: list[str] = Field(min_length=1, max_length=MAX_FILES)
     include_lossless: bool = False
+    prefer_lossless: bool = False
 
 
 class Choice(BaseModel):
@@ -181,12 +182,21 @@ async def low_bitrate_report(
 # ── Search ──────────────────────────────────────────────────────────────
 
 
-def _search_one(file: str, entry: dict[str, Any], lossless: bool) -> None:
+def _search_one(
+    file: str,
+    entry: dict[str, Any],
+    lossless: bool,
+    prefer_lossless: bool = False,
+) -> None:
     song = lb.song_for_entry(entry)
     old_kbps = lb._kbps(entry.get('bitrate'))
     try:
         rows = lb.search_candidates(
-            song, _settings(), old_kbps, include_lossless=lossless
+            song,
+            _settings(),
+            old_kbps,
+            include_lossless=lossless,
+            prefer_lossless=prefer_lossless,
         )
     except lb.UpgradeError as exc:
         _searches[file] = {
@@ -220,7 +230,10 @@ def _search_one(file: str, entry: dict[str, Any], lossless: bool) -> None:
 
 
 async def _search_task(
-    files: list[str], entries: dict[str, Any], lossless: bool
+    files: list[str],
+    entries: dict[str, Any],
+    lossless: bool,
+    prefer_lossless: bool = False,
 ) -> None:
     global _search_slots
     if _search_slots is None:
@@ -231,7 +244,9 @@ async def _search_task(
             if _searches.get(file, {}).get('state') != 'queued':
                 return
             _searches[file]['state'] = 'searching'
-            await asyncio.to_thread(_search_one, file, entries[file], lossless)
+            await asyncio.to_thread(
+                _search_one, file, entries[file], lossless, prefer_lossless
+            )
 
     await asyncio.gather(*(one(file) for file in files))
 
@@ -260,7 +275,12 @@ async def low_bitrate_search(payload: Files) -> dict[str, Any]:
         files.append(raw)
     if files:
         api.spawn_task(
-            _search_task(files, entries, payload.include_lossless),
+            _search_task(
+                files,
+                entries,
+                payload.include_lossless,
+                payload.prefer_lossless,
+            ),
             name='low-bitrate-search',
         )
     return {'queued': len(files)}

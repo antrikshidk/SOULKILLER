@@ -1189,6 +1189,8 @@ export default {
     moreControls: '더 많은 컨트롤',
     closePlayer: '플레이어 닫기',
     closeNowPlaying: '현재 재생 화면 닫기',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: '대기열',
     upNext: '다음 재생 곡',
     hideUpNext: '다음 재생 곡 숨기기',
@@ -1249,6 +1251,7 @@ export default {
     sleepOff: '타이머 끄기',
     minutesLeft: '{count}분 남음',
     equalizer: '이퀄라이저',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: '켜짐',
     equalizerOff: '꺼짐',
     experimental: '실험적 기능',
@@ -1745,6 +1748,9 @@ export default {
     playVideos: '뮤직비디오 재생',
     playVideosHint:
       '곡에 뮤직비디오가 있으면 현재 재생 중 화면의 배경으로 어둡게, 소리 없이 보여 줍니다. 커버, 가사, 곡은 그대로입니다.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: '뮤직비디오',
     musicVideos: '뮤직비디오 다운로드',
     musicVideosHint:

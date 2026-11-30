@@ -11,35 +11,36 @@
  */
 :root {
   color-scheme: dark;
-  --c-bg: #0b0c0e;
-  --c-side: #0f1012;
-  --c-surface: #141518;
-  --c-surface-2: #1a1b1f;
-  --c-raised: #25262b;
-  --c-line: #1c1d21;
-  --c-line-2: #1f2025;
-  --c-line-3: #26272c;
-  --c-text: #ecedef;
-  --c-text-2: #d3d5da;
-  --c-text-3: #b5b8bf;
-  --c-muted: #8b8f98;
-  --c-faint: #5d616a;
-  --c-accent: #1ad05c;
-  --c-accent-hi: #48dd87;
-  --c-on-accent: #04140a;
-  --c-danger: #f26d6d;
-  --c-warn: #e8b04b;
-  --c-glass: rgb(22 23 27 / 0.86);
-  --c-invert: #ecedef;
-  --c-on-invert: #0b0c0e;
-  --c-src-ytm: #ff4e45;
-  --c-src-yt: #ff7a6b;
-  --c-src-slskd: #5fc0f5;
+  --c-bg: #07070a;
+  --c-side: #09090e;
+  --c-surface: #0d0e14;
+  --c-surface-2: #13151e;
+  --c-raised: #1a1d2a;
+  --c-line: #1f2230;
+  --c-line-2: #282c3d;
+  --c-line-3: #383e57;
+  --c-text: #eef2f7;
+  --c-text-2: #cfd6e3;
+  --c-text-3: #aeb7c9;
+  --c-muted: #7f89a1;
+  --c-faint: #555e75;
+  --c-accent: #ff003c;
+  --c-accent-hi: #ff2a5b;
+  --c-on-accent: #ffffff;
+  --c-cyan: #00f0ff;
+  --c-danger: #ff3358;
+  --c-warn: #fcee0a;
+  --c-glass: rgb(7 7 10 / 0.9);
+  --c-invert: #eef2f7;
+  --c-on-invert: #07070a;
+  --c-src-ytm: #ff003c;
+  --c-src-yt: #ff4d6d;
+  --c-src-slskd: #00f0ff;
   --c-src-soundcloud: #ff7b33;
   --c-spotify: #1ed760;
   --c-deezer: #a238ff;
-  --sh-float: 0 20px 50px rgb(0 0 0 / 0.5);
-  --sh-cover: 0 10px 30px rgb(0 0 0 / 0.35);
+  --sh-float: 0 18px 48px rgb(0 0 0 / 0.72), 0 0 18px rgb(255 0 60 / 0.14);
+  --sh-cover: 0 10px 28px rgb(0 0 0 / 0.55);
 }
 
 :root[data-theme='light'] {
@@ -78,6 +79,7 @@
 @theme inline {
   --font-sans: 'DM Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Sora Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-bg: var(--c-bg);
   --color-side: var(--c-side);
@@ -95,6 +97,7 @@
   --color-accent: var(--c-accent);
   --color-accent-hi: var(--c-accent-hi);
   --color-on-accent: var(--c-on-accent);
+  --color-cyan: var(--c-cyan);
   --color-danger: var(--c-danger);
   --color-warn: var(--c-warn);
   --color-glass: var(--c-glass);
@@ -110,9 +113,9 @@
   --shadow-float: var(--sh-float);
   --shadow-cover: var(--sh-cover);
 
-  --radius-control: 10px;
-  --radius-cover: 12px;
-  --radius-panel: 18px;
+  --radius-control: 2px;
+  --radius-cover: 2px;
+  --radius-panel: 3px;
 
   /* Motion. Arriving things ease out (fast start, gentle stop), leaving
      things ease in and go faster and smaller than they came, things that

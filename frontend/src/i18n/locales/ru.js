@@ -1329,6 +1329,8 @@ export default {
     moreControls: 'Другие элементы управления',
     closePlayer: 'Закрыть плеер',
     closeNowPlaying: 'Закрыть экран плеера',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Очередь',
     upNext: 'Далее',
     hideUpNext: 'Скрыть «Далее»',
@@ -1394,6 +1396,7 @@ export default {
     sleepOff: 'Выключить таймер',
     minutesLeft: '{count} мин',
     equalizer: 'Эквалайзер',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Вкл',
     equalizerOff: 'Выкл',
     experimental: 'Экспериментально',
@@ -2024,6 +2027,9 @@ export default {
     playVideos: 'Показывать клипы',
     playVideosHint:
       'Если у песни есть клип, «Играет сейчас» показывает его фоном, затемнённым и без звука — обложка, текст и сама песня остаются как есть.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Клипы',
     musicVideos: 'Скачивать клипы',
     musicVideosHint:

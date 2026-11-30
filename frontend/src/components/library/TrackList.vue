@@ -167,8 +167,11 @@
             </p>
             <p class="truncate text-[13px] text-muted">
               <span
-                class="mr-1.5 inline-block rounded-[4px] border border-line-3 px-1 text-[10px] font-semibold text-faint md:hidden"
-                >{{ row.track.format }}</span
+                class="hud-badge mr-1.5 inline-block border px-1 text-[10px] font-semibold md:hidden"
+                :class="
+                  row.track.isLossless ? 'hud-badge--lossless' : 'hud-badge--lossy'
+                "
+                >{{ row.track.telemetryFormat || row.track.format }}</span
               >
               <span
                 v-if="guestOf && isGuestOn(row.track, guestOf)"
@@ -202,8 +205,11 @@
         </span>
         <span class="max-xl:hidden">
           <span
-            class="rounded-[5px] border border-line-3 px-1.5 py-0.5 text-[11px] font-semibold text-muted"
-            >{{ row.track.format }}</span
+            class="hud-badge inline-flex items-center border px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap"
+            :class="
+              row.track.isLossless ? 'hud-badge--lossless' : 'hud-badge--lossy'
+            "
+            >{{ row.track.telemetryFormat || row.track.format }}</span
           >
         </span>
         <span
@@ -302,18 +308,18 @@ const gridClass = computed(() => {
     selectable.value
       ? props.showAlbum
         ? props.showAdded
-          ? 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_72px_120px_72px_64px_72px]'
-          : 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_72px_72px_64px_72px]'
+          ? 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_136px_120px_72px_64px_72px]'
+          : 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,2fr)_minmax(0,1.3fr)_136px_72px_64px_72px]'
         : props.showAdded
-          ? 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,1fr)_72px_120px_72px_64px_72px]'
-          : 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,1fr)_72px_72px_64px_72px]'
+          ? 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,1fr)_136px_120px_72px_64px_72px]'
+          : 'md:grid-cols-[28px_32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[28px_32px_minmax(0,1fr)_136px_72px_64px_72px]'
       : props.showAlbum
         ? props.showAdded
-          ? 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_72px_120px_72px_64px_72px]'
-          : 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_72px_72px_64px_72px]'
+          ? 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_136px_120px_72px_64px_72px]'
+          : 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] lg:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_64px_72px] xl:grid-cols-[32px_minmax(0,2fr)_minmax(0,1.3fr)_136px_72px_64px_72px]'
         : props.showAdded
-          ? 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[32px_minmax(0,1fr)_72px_120px_72px_64px_72px]'
-          : 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[32px_minmax(0,1fr)_72px_72px_64px_72px]',
+          ? 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[32px_minmax(0,1fr)_136px_120px_72px_64px_72px]'
+          : 'md:grid-cols-[32px_minmax(0,1fr)_64px_72px] xl:grid-cols-[32px_minmax(0,1fr)_136px_72px_64px_72px]',
   ]
 })
 

@@ -123,6 +123,18 @@ function resetSlskdMisses() {
   return API.delete('/api/slskd/misses')
 }
 
+function soulseekStatus() {
+  return API.get('/api/soulseek/status')
+}
+
+function soulseekJobs() {
+  return API.get('/api/soulseek/jobs')
+}
+
+function soulseekPull(payload) {
+  return API.post('/api/soulseek/pull', payload)
+}
+
 function getVersion() {
   return API.get('/api/version')
     .then((res) => {
@@ -954,6 +966,18 @@ function getDiscoverSpotifyCollections(payload) {
   return API.post('/api/discover/collections/spotify', payload)
 }
 
+function getDiscoverFeed() {
+  return API.get('/api/discover/feed')
+}
+
+function refreshDiscoverFeed() {
+  return API.post('/api/discover/refresh', null, { timeout: 120000 })
+}
+
+function dismissDiscoverTrack(payload) {
+  return API.post('/api/discover/dismiss', payload)
+}
+
 function recordListen(artist) {
   return API.post('/api/discover/listens', { artist })
 }
@@ -1324,6 +1348,9 @@ function editMetadata(trackIds, changes, revisions) {
 export default {
   getSlskdMisses,
   resetSlskdMisses,
+  soulseekStatus,
+  soulseekJobs,
+  soulseekPull,
   metadataLibrary,
   editMetadata,
   trashCapabilities,
@@ -1484,6 +1511,9 @@ export default {
   getDiscover,
   getDiscoverDeezerCollections,
   getDiscoverSpotifyCollections,
+  getDiscoverFeed,
+  refreshDiscoverFeed,
+  dismissDiscoverTrack,
   findPreview,
   getBuyLinks,
   recordListen,

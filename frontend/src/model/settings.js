@@ -80,7 +80,7 @@ const settings = ref({
     scan_when_idle: false,
     scan_wait_seconds: 120,
     scan_poll_seconds: 30,
-    client_name: 'Downtify',
+    client_name: 'SOULKILLER',
     api_version: '1.16.1',
   },
   navidrome_ratings: {
@@ -109,6 +109,9 @@ const settings = ref({
   avoid_formats: [],
   search_albums: true,
   mini_player_enabled: true,
+  ytmusic_cookies_file: '',
+  soundcloud_cookies_file: '',
+  auto_download_discover: false,
 })
 
 const MIN_PARALLEL_DOWNLOADS = 1

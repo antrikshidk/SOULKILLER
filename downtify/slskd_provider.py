@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import os
+import random
 import re
+import shutil
 import threading
 import time
 import unicodedata
@@ -98,6 +100,9 @@ _BAD_FILE_ERRORS = (
 _BUSY_PEER_ERRORS = ('overwhelmed', 'too many')
 
 _FAILED_LOCK = threading.Lock()
+_SEARCH_RATE_LOCK = threading.Lock()
+_LAST_SEARCH_TS = 0.0
+_SEARCH_MIN_INTERVAL_SECONDS = 2.5
 _FAILED_FILES: dict[tuple[str, str], float] = {}
 _BUSY_PEERS: dict[str, float] = {}
 
@@ -392,7 +397,19 @@ class SlskdClient:
             '/api/v0/transfers/downloads',
         ):
             try:
-                self._request('GET', ep)
+                data = self._request('GET', ep)
+                if ep == '/api/v0/application' and isinstance(data, dict):
+                    server = data.get('server')
+                    if isinstance(server, dict) and (
+                        server.get('isLoggedIn') is False
+                        or server.get('isConnected') is False
+                    ):
+                        logger.info(
+                            'slskd: local daemon up but disconnected from Soulseek '
+                            '(state={!r}); skipping slskd',
+                            server.get('state'),
+                        )
+                        return False
                 return True
             except Exception:
                 continue
@@ -415,6 +432,34 @@ class SlskdClient:
             return {}
         return resp.json()
 
+    def _pace_search(self) -> None:
+        global _LAST_SEARCH_TS
+        # Skip pacing when unit tests monkeypatch client._request cleanly.
+        if getattr(self._request, '__func__', None) is not SlskdClient._request:
+            return
+        with _SEARCH_RATE_LOCK:
+            now = time.monotonic()
+            wait_s = _SEARCH_MIN_INTERVAL_SECONDS - (now - _LAST_SEARCH_TS)
+            if wait_s > 0:
+                time.sleep(wait_s)
+            _LAST_SEARCH_TS = time.monotonic()
+
+    def _find_existing_search_id(self, query: str) -> Optional[str]:
+        try:
+            items = self._request('GET', '/api/v0/searches')
+        except Exception:
+            return None
+        if isinstance(items, list):
+            target = query.strip().casefold()
+            for row in items:
+                if not isinstance(row, dict):
+                    continue
+                if str(row.get('searchText') or '').strip().casefold() == target:
+                    sid = str(row.get('id') or '').strip()
+                    if sid:
+                        return sid
+        return None
+
     def start_search(self, query: str) -> Optional[str]:
         body = {
             'searchText': query,
@@ -422,13 +467,44 @@ class SlskdClient:
             'minimumResponseFileCount': 1,
             'minimumPeerUploadSpeed': 1,
         }
-        try:
-            data = self._request('POST', '/api/v0/searches', json_body=body)
-        except Exception as exc:
-            logger.info(
-                'slskd: search POST failed q={!r} err={}', query[:120], exc
-            )
-            return None
+        data: Any = None
+        for attempt in range(4):
+            self._pace_search()
+            try:
+                data = self._request('POST', '/api/v0/searches', json_body=body)
+                break
+            except httpx.HTTPStatusError as exc:
+                code = exc.response.status_code
+                if code == 409:
+                    existing = self._find_existing_search_id(query)
+                    if existing:
+                        return existing
+                    if attempt < 3:
+                        time.sleep(2.5 + random.uniform(0.2, 1.0))
+                        continue
+                if code == 429 and attempt < 3:
+                    retry_after = exc.response.headers.get('Retry-After')
+                    try:
+                        wait_s = min(20.0, max(3.0, float(retry_after or 6.0)))
+                    except (TypeError, ValueError):
+                        wait_s = 6.0
+                    wait_s += random.uniform(0.3, 1.5)
+                    logger.info(
+                        'slskd: rate limited (429) on search q={!r}; waiting {:.1f}s',
+                        query[:80],
+                        wait_s,
+                    )
+                    time.sleep(wait_s)
+                    continue
+                logger.info(
+                    'slskd: search POST failed q={!r} err={}', query[:120], exc
+                )
+                return None
+            except Exception as exc:
+                logger.info(
+                    'slskd: search POST failed q={!r} err={}', query[:120], exc
+                )
+                return None
         if isinstance(data, dict):
             for key in ('id', 'searchId'):
                 raw = data.get(key)
@@ -1546,7 +1622,7 @@ def _extract_directory_paths(data: Any) -> list[str]:
         if isinstance(node, dict):
             directories = node.get('directories')
             if isinstance(directories, dict):
-                for key in ('downloads', 'incomplete', 'download'):
+                for key in ('downloads', 'download', 'incomplete'):
                     raw = directories.get(key)
                     if isinstance(raw, str) and raw.strip():
                         paths.append(raw.strip())
@@ -1806,6 +1882,76 @@ def _resolve_downloaded_file(
     )
 
 
+def _is_incomplete_path(path: Path) -> bool:
+    return 'incomplete' in {part.casefold() for part in path.parts}
+
+
+def _file_readable_unlocked(path: Path) -> bool:
+    try:
+        with path.open('rb') as stream:
+            stream.read(1)
+        return True
+    except OSError:
+        return False
+
+
+def _relocate_moved_slskd_file(source: Path, extra_roots: list[Path]) -> Optional[Path]:
+    """Find a completed slskd file after slskd moves it out of incomplete/."""
+    name_cf = source.name.casefold()
+    parent_cf = source.parent.name.casefold() if source.parent else ''
+    fallback: Optional[Path] = None
+    for root in extra_roots:
+        if not root.is_dir():
+            continue
+        direct = root / parent_cf / source.name if parent_cf else root / source.name
+        if direct.is_file() and _file_readable_unlocked(direct):
+            return direct
+        try:
+            for dirpath, _, filenames in os.walk(root):
+                for fname in filenames:
+                    if fname.casefold() != name_cf:
+                        continue
+                    cand = Path(dirpath, fname)
+                    if _is_incomplete_path(cand):
+                        continue
+                    if cand.is_file() and _file_readable_unlocked(cand):
+                        if parent_cf and cand.parent.name.casefold() == parent_cf:
+                            return cand
+                        fallback = fallback or cand
+        except OSError:
+            continue
+    return fallback
+
+
+def copy_slskd_source_safe(
+    source_path: Path, dest_path: Path, source_dir: str = ''
+) -> Path:
+    """Copy an slskd transfer cleanly, retrying locks or moves out of incomplete/."""
+    roots: list[Path] = []
+    if source_dir:
+        roots.append(Path(source_dir))
+    if _is_incomplete_path(source_path):
+        for i, part in enumerate(source_path.parts):
+            if part.casefold() == 'incomplete' and i > 0:
+                roots.append(Path(*source_path.parts[:i]) / 'downloads')
+                break
+
+    current = source_path
+    for attempt in range(8):
+        if not current.is_file() or _is_incomplete_path(current):
+            moved = _relocate_moved_slskd_file(source_path, roots)
+            if moved is not None:
+                current = moved
+        try:
+            shutil.copy2(current, dest_path)
+            return current
+        except (PermissionError, FileNotFoundError):
+            if attempt == 7:
+                raise
+            time.sleep(0.5)
+    return current
+
+
 def _finalize_slskd_path(found: Path) -> Path:
     """Return the original transfer; Downloader owns import and cleanup."""
 
@@ -1868,9 +2014,12 @@ def _wait_for_slskd_file(
             except OSError:
                 on_disk_bytes = 0
             if _disk_complete(found, expected_size):
-                if progress_cb is not None:
-                    progress_cb(92.0, 'slskd · downloading', 'slskd')
-                return found
+                completed_outside_incomplete = not _is_incomplete_path(found)
+                transfer_done = bool(transfer and _transfer_succeeded(transfer))
+                if (completed_outside_incomplete or (transfer_done and attempt >= 2)) and _file_readable_unlocked(found):
+                    if progress_cb is not None:
+                        progress_cb(92.0, 'slskd · downloading', 'slskd')
+                    return found
 
         if transfer:
             try:

@@ -1,7 +1,9 @@
 <template>
-  <SignIn v-if="auth.mustSignIn.value" />
-  <div v-else class="flex min-h-dvh bg-bg text-fg">
-    <RouteProgress />
+  <div class="flex min-h-dvh flex-col bg-bg text-fg">
+    <DesktopTitleBar />
+    <SignIn v-if="auth.mustSignIn.value" class="flex-1" />
+    <div v-else class="flex min-h-0 flex-1">
+      <RouteProgress />
     <SideNav class="hidden md:flex" />
     <div class="flex min-w-0 flex-1 flex-col">
       <TopBar />
@@ -42,6 +44,8 @@
     <ReplaceAudioDialog v-if="auth.isAdmin.value" />
     <BuyLinksDialog />
     <TrackOriginDialog />
+    <HoloFloatingDock v-if="!holoPip.isDesktopApp.value" />
+    </div>
   </div>
 </template>
 
@@ -53,6 +57,7 @@ import {
   startMusicPolicy,
 } from '/src/model/musicPolicy'
 import { useRoute, useRouter } from 'vue-router'
+import DesktopTitleBar from './DesktopTitleBar.vue'
 import SideNav from './SideNav.vue'
 import TopBar from './TopBar.vue'
 import BottomNav from './BottomNav.vue'
@@ -72,11 +77,13 @@ import WhatsNewDialog from './WhatsNewDialog.vue'
 import ReplaceAudioDialog from '../library/ReplaceAudioDialog.vue'
 import BuyLinksDialog from '../library/BuyLinksDialog.vue'
 import TrackOriginDialog from '../monitor/TrackOriginDialog.vue'
+import HoloFloatingDock from '../player/HoloFloatingDock.vue'
 import API from '/src/model/api'
 import { useAccount } from '/src/model/account'
 import { useAuth } from '/src/model/auth'
 import { useI18n } from '/src/i18n'
 import { usePlayer } from '/src/model/player'
+import { useHoloPip } from '/src/model/holoPip'
 import { usePlayerPrefs } from '/src/model/playerPrefs'
 import { useLibrary } from '/src/model/library'
 import { useDiscover } from '/src/model/discover'
@@ -89,6 +96,7 @@ const auth = useAuth()
 const account = useAccount()
 const { t } = useI18n()
 const player = usePlayer()
+const holoPip = useHoloPip()
 const { showLyrics } = usePlayerPrefs()
 const route = useRoute()
 const router = useRouter()
@@ -114,6 +122,7 @@ const nowPlayingWanted = ref(false)
 let stopPolicy
 onMounted(() => {
   stopPolicy = startMusicPolicy()
+  holoPip.init()
   // The pages people open most, fetched ahead while nothing else happens.
   prefetchRoutes(router, PREFETCHED_ROUTES, { extra: [loadNowPlaying] })
 })
@@ -160,6 +169,7 @@ useShortcuts({
   focusSearch: ui.focusSearch,
   openHelp: () => (shortcutsOpen.value = true),
   goTo: (name) => router.push({ name }),
+  togglePip: () => holoPip.toggle(),
   // A modal on top swallows every shortcut; Escape closes it.
   closeModal: () => {
     if (ui.closeTopModal()) return true

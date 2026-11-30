@@ -1187,6 +1187,8 @@ export default {
     moreControls: 'Още контроли',
     closePlayer: 'Затвори плейъра',
     closeNowPlaying: 'Затвори „Сега звучи“',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Опашка',
     upNext: 'Следват',
     hideUpNext: 'Скриване на „Следват“',
@@ -1248,6 +1250,7 @@ export default {
     sleepOff: 'Изключи таймера',
     minutesLeft: '{count} мин',
     equalizer: 'Еквалайзер',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Вкл.',
     equalizerOff: 'Изкл.',
     experimental: 'Експериментално',
@@ -1747,6 +1750,9 @@ export default {
     playVideos: 'Пускане на видеоклипове',
     playVideosHint:
       'Когато песен има видеоклип, „Сега звучи“ го показва като фон, затъмнен и без звук — обложката, текстът и песента остават както са.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Видеоклипове',
     musicVideos: 'Изтегляне на видеоклипове',
     musicVideosHint:

@@ -1193,6 +1193,8 @@ export default {
     moreControls: 'Diğer kontroller',
     closePlayer: 'Oynatıcıyı kapat',
     closeNowPlaying: 'Şimdi çalanı kapat',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Kuyruk',
     upNext: 'Sıradaki',
     hideUpNext: 'Sıradakileri gizle',
@@ -1257,6 +1259,7 @@ export default {
     sleepOff: 'Zamanlayıcıyı kapat',
     minutesLeft: '{count} dk',
     equalizer: 'Ekolayzır',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Açık',
     equalizerOff: 'Kapalı',
     experimental: 'Deneysel',
@@ -1752,6 +1755,9 @@ export default {
     playVideos: 'Müzik videolarını oynat',
     playVideosHint:
       'Bir şarkının müzik videosu varsa Şimdi çalıyor onu arka planda, karartılmış ve sessiz gösterir — kapak, sözler ve şarkı olduğu gibi kalır.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Müzik videoları',
     musicVideos: 'Müzik videolarını indir',
     musicVideosHint:

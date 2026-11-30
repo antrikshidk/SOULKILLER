@@ -428,6 +428,7 @@ import contextlib
 import hashlib
 import json
 import mimetypes
+import os
 import re
 import shutil
 import threading
@@ -846,6 +847,12 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     'organize_by_album': True,
     'search_albums': True,
     'mini_player_enabled': True,
+    'ytmusic_cookies_file': os.getenv('YTMUSIC_COOKIES_FILE', '').strip(),
+    'soundcloud_cookies_file': os.getenv('SOUNDCLOUD_COOKIES_FILE', '').strip(),
+    'auto_download_discover': (
+        os.getenv('AUTO_DOWNLOAD_DISCOVER', '').strip().lower()
+        in {'1', 'true', 'yes', 'on'}
+    ),
     # The language the web UI is shown in (``en``, ``pt-BR``...). The choice
     # lives in the browser, so the page tells the server (see
     # ``model/settings.js``): work that runs without a browser, like an
@@ -10080,6 +10087,10 @@ async def update_settings_endpoint(
                 state.settings[key] = music_video.clean_format(raw_value)
             elif key == 'lyrics_lrc_dir':
                 state.settings[key] = str(raw_value or '').strip()
+            elif key in {'ytmusic_cookies_file', 'soundcloud_cookies_file'}:
+                state.settings[key] = str(raw_value or '').strip()
+            elif key == 'auto_download_discover':
+                state.settings[key] = raw_value is True
             else:
                 state.settings[key] = raw_value
         if {'audio_providers', 'slskd', 'deemix'} & set(payload):

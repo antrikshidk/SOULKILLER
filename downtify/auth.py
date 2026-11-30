@@ -1061,6 +1061,11 @@ RULES: list[tuple[frozenset[str], re.Pattern[str], str]] = [
         (_ALL, r'^/api/acoustid(/key|/test)?$', ADMIN),
         # Why downloads didn't come from slskd (downtify/slskd_misses.py).
         (_ALL, r'^/api/slskd/misses$', ADMIN),
+        # SOULKILLER dual-engine Soulseek lossless puller & lifecycle watchdog.
+        (_READ, r'^/api/soulseek/(status|jobs)$', CLIENT),
+        (_m('POST'), r'^/api/soulseek/pull$', CLIENT),
+        (_m('POST'), r'^/api/heartbeat$', PUBLIC),
+        (_m('POST'), r'^/api/shutdown$', ADMIN),
         (_ALL, r'^/api/proxy/test$', ADMIN),
         (_ALL, r'^/api/similar/test$', ADMIN),
         (_READ, r'^/api/library/summary$', CLIENT),
@@ -1108,9 +1113,10 @@ RULES: list[tuple[frozenset[str], re.Pattern[str], str]] = [
         (_m('PUT'), r'^/api/likes$', CLIENT),
         (
             _m('POST'),
-            r'^/api/discover(/collections(/deezer|/spotify)?|/listens)?$',
+            r'^/api/discover(/collections(/deezer|/spotify)?|/listens|/refresh|/dismiss)?$',
             CLIENT,
         ),
+        (_READ, r'^/api/discover/feed$', CLIENT),
         (_ALL, r'^/api/discover/blocked$', CLIENT),
         (_READ, r'^/api/podcasts/', CLIENT),
         (

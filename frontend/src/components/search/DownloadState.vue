@@ -50,6 +50,7 @@ import UiBadge from '../ui/UiBadge.vue'
 import UiProgress from '../ui/UiProgress.vue'
 import { useDownloadManager, useProgressTracker } from '/src/model/download'
 import { useLibrary } from '/src/model/library'
+import { useSoulseek } from '/src/model/soulseek'
 import { songDownloadState } from '/src/lib/downloadState'
 import { useI18n } from '/src/i18n'
 
@@ -59,6 +60,7 @@ const { t } = useI18n()
 const tracker = useProgressTracker()
 const dm = useDownloadManager()
 const library = useLibrary()
+const soulseek = useSoulseek()
 
 const item = computed(() => {
   tracker.queueVersion.value
@@ -74,6 +76,10 @@ const inLibrary = computed(() => {
 const state = computed(() => songDownloadState(item.value, inLibrary.value))
 
 function download() {
+  if (soulseek.soulseekMode.value) {
+    soulseek.pullSong(props.song)
+    return
+  }
   if (state.value === 'failed') dm.retry(props.song)
   else dm.queue(props.song)
 }

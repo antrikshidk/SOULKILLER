@@ -3,7 +3,7 @@
 // model/library.js.
 
 import { coverURL, fileURL, playlistCoverURL } from './paths'
-import { fileFormat } from './format'
+import { fileFormat, isLosslessFormat, telemetryFormat } from './format'
 
 const collator = new Intl.Collator(undefined, {
   sensitivity: 'base',
@@ -140,7 +140,12 @@ export function normalizeTrack(row) {
     // Bare paths (no /tracks row) don't know; try the cover endpoint.
     hasCover: raw.has_cover !== false,
     playlists: Array.isArray(raw.playlists) ? raw.playlists : [],
+    codec: String(raw.codec || ''),
+    bitrate: Number(raw.bitrate) || 0,
+    sampleRate: Number(raw.sample_rate) || 0,
+    isLossless: isLosslessFormat(file, raw.codec),
     format: fileFormat(file),
+    telemetryFormat: telemetryFormat(file, raw.codec, raw.bitrate, raw.sample_rate),
     url: fileURL(file),
     cover: coverURL(file),
   }

@@ -80,6 +80,7 @@ from .providers import (
 )
 from .release_files import matches_release
 from .slskd_provider import (
+    copy_slskd_source_safe,
     download_from_slskd,
     normalize_slskd_quality,
 )
@@ -1611,10 +1612,17 @@ class Downloader:
                 suffix = source_path.suffix or f'.{self.audio_format}'
                 final_path = target_dir / f'{basename}{suffix}'
                 if source_path.resolve() != final_path.resolve():
-                    shutil.copy2(source_path, final_path)
-                    copied_from = source_path.resolve()
                     if provider == 'slskd':
-                        cleanup_source = source_path
+                        actual_source = copy_slskd_source_safe(
+                            source_path,
+                            final_path,
+                            str(self.slskd_settings.get('source_dir') or ''),
+                        )
+                        copied_from = actual_source.resolve()
+                        cleanup_source = actual_source
+                    else:
+                        shutil.copy2(source_path, final_path)
+                        copied_from = source_path.resolve()
                 stored = f'{rel_prefix}{final_path.name}'
                 in_place = False
             found = lookups.collect()
@@ -1747,26 +1755,12 @@ class Downloader:
         }:
             ydl_opts['source_address'] = '0.0.0.0'
 
-        # Cookies authenticate yt-dlp as a real browser session — needed
-        # for age-restricted (explicit) tracks and whenever YouTube
-        # challenges the download. The file comes either from
-        # DOWNTIFY_COOKIES_FILE or from the settings UI upload, resolved
-        # by the store in that order; DOWNTIFY_COOKIES_FROM_BROWSER takes
-        # "<browser>" or "<browser>:<profile>" (e.g. "firefox" or
-        # "chrome:Default").
-        cookies_file = self._resolve_cookies_file()
-        if cookies_file:
-            ydl_opts['cookiefile'] = cookies_file
-        cookies_browser = os.getenv(
-            'DOWNTIFY_COOKIES_FROM_BROWSER', ''
-        ).strip()
-        if cookies_browser:
-            parts = cookies_browser.split(':', 1)
-            ydl_opts['cookiesfrombrowser'] = (
-                (parts[0],) if len(parts) == 1 else (parts[0], parts[1])
-            )
-
-        return ydl_opts, bool(cookies_file or cookies_browser)
+        # Audio downloads in SOULKILLER always run strictly cookie-free as an
+        # anonymous guest session so media pulls are never tied to user
+        # Google/SoundCloud accounts (cookies are isolated to discover_feed).
+        ydl_opts.pop('cookiefile', None)
+        ydl_opts.pop('cookiesfrombrowser', None)
+        return ydl_opts, False
 
     @staticmethod
     def _private_cookiefile(
@@ -1800,6 +1794,9 @@ class Downloader:
         out_template = str(target_dir / f'{basename}.%(ext)s')
         hook = self._progress_hook(progress_cb, provider)
         ydl_opts, has_cookies = self._ydl_options(out_template, hook)
+        ydl_opts.pop('cookiefile', None)
+        ydl_opts.pop('cookiesfrombrowser', None)
+        has_cookies = False
         soundcloud = parse_soundcloud_url(video_id)
         if soundcloud is not None:
             url = soundcloud[1]

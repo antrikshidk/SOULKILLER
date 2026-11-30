@@ -124,6 +124,15 @@
                   :aria-label="t('settings.playVideos')"
                 />
               </SettingRow>
+              <SettingRow
+                :label="t('settings.autoPip')"
+                :description="t('settings.autoPipHint')"
+              >
+                <UiSwitch
+                  v-model="autoPip"
+                  :aria-label="t('settings.autoPip')"
+                />
+              </SettingRow>
             </SettingGroup>
             <NormalizationSettings />
             <SettingGroup :title="t('settings.playlistsGroup')">
@@ -482,6 +491,35 @@
 
             <SettingGroup :title="t('settings.youtubeTitle')">
               <CookiesCard />
+            </SettingGroup>
+
+            <SettingGroup
+              title="Discover Feed & Cookie Isolation"
+              description="Feed-only cookie paths for personalized YT Music and SoundCloud recommendations. Audio downloads always run strictly cookie-free."
+            >
+              <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
+                <UiInput
+                  v-model.trim="s.ytmusic_cookies_file"
+                  label="YTMUSIC_COOKIES_FILE"
+                  placeholder="./data/ytmusic_cookies.txt"
+                  mono
+                />
+                <UiInput
+                  v-model.trim="s.soundcloud_cookies_file"
+                  label="SOUNDCLOUD_COOKIES_FILE"
+                  placeholder="./data/soundcloud_cookies.txt"
+                  mono
+                />
+              </div>
+              <SettingRow
+                label="AUTO_DOWNLOAD_DISCOVER"
+                description="Automatically pull up to 5 top recommended tracks per refresh via cookie-free yt-dlp (never triggers Soulseek automatically)."
+              >
+                <UiSwitch
+                  v-model="s.auto_download_discover"
+                  aria-label="Auto-download Discover recommendations"
+                />
+              </SettingRow>
             </SettingGroup>
           </template>
 
@@ -1462,7 +1500,7 @@ const sm = useSettingsManager()
 const auth = useAuth()
 const account = useAccount()
 const theme = useTheme()
-const { showLyrics, playVideos } = usePlayerPrefs()
+const { showLyrics, playVideos, autoPip } = usePlayerPrefs()
 // What a music video's file name may use (downtify/music_video.py).
 const MUSIC_VIDEO_VARIABLES = [
   'filename',

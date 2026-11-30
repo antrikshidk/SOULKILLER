@@ -14,6 +14,7 @@ const showUpNext = useLocalStorage('downtify-now-playing-up-next', true)
 // Show a song's music video in Now playing when it has one (issue #680).
 // Follows the account like showLyrics (model/account.js).
 const playVideos = useLocalStorage('downtify-play-videos', true)
+const autoPip = useLocalStorage('downtify-auto-pip', true)
 const storedMiniPlayerLayout = useLocalStorage(
   'downtify-mini-player-layout',
   null,
@@ -63,5 +64,6 @@ export function usePlayerPrefs() {
     miniPlayerLayout,
     showUpNext,
     playVideos,
+    autoPip,
   }
 }

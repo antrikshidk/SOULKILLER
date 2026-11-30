@@ -1225,6 +1225,8 @@ export default {
     moreControls: 'Plus de commandes',
     closePlayer: 'Fermer le lecteur',
     closeNowPlaying: 'Fermer la lecture en cours',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'File',
     upNext: 'À suivre',
     hideUpNext: 'Masquer « À suivre »',
@@ -1288,6 +1290,7 @@ export default {
     sleepOff: 'Désactiver la minuterie',
     minutesLeft: '{count} min',
     equalizer: 'Égaliseur',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Activé',
     equalizerOff: 'Désactivé',
     experimental: 'Expérimental',
@@ -1803,6 +1806,9 @@ export default {
     playVideos: 'Lire les clips',
     playVideosHint:
       'Quand un titre a un clip, Lecture en cours l’affiche en arrière-plan, assombri et sans le son — la pochette, les paroles et le titre restent tels quels.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Clips vidéo',
     musicVideos: 'Télécharger les clips',
     musicVideosHint:

@@ -26,6 +26,7 @@ function setup({ modal = false, lyrics } = {}) {
     focusSearch: vi.fn(),
     openHelp: vi.fn(),
     goTo: vi.fn(),
+    togglePip: vi.fn(),
     hasModal: () => modal,
     closeModal: vi.fn(() => true),
     ...(lyrics === undefined ? {} : { lyricsEnabled: () => lyrics }),
@@ -59,6 +60,12 @@ describe('keyboard shortcuts', () => {
     const { handle, opts } = setup()
     handle(key('k', { ctrlKey: true, target: { tagName: 'INPUT' } }))
     expect(opts.focusSearch).toHaveBeenCalledOnce()
+  })
+
+  it('toggles Holo HUD Picture-in-Picture with Alt+P', () => {
+    const { handle, opts } = setup()
+    handle(key('p', { altKey: true }))
+    expect(opts.togglePip).toHaveBeenCalledOnce()
   })
 
   it('navigates with g then a letter', () => {

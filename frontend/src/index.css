@@ -5,7 +5,60 @@
 @import './styles/tokens.css';
 @import './styles/motion.css';
 
+@layer base {
+  body {
+    background-image:
+      radial-gradient(circle at 18% 0%, rgb(255 0 60 / 0.08), transparent 45%),
+      radial-gradient(circle at 86% 12%, rgb(0 240 255 / 0.05), transparent 40%);
+  }
+
+  /* Subtle CRT/netrunner scanline grid across the viewport */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      rgb(0 0 0 / 0.12) 3px,
+      transparent 4px
+    );
+    opacity: 0.35;
+  }
+}
+
 @layer components {
+  .hud-badge {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  .hud-badge--lossless {
+    border-color: rgb(0 240 255 / 0.45);
+    background-color: rgb(0 240 255 / 0.08);
+    color: var(--c-cyan);
+    box-shadow: 0 0 10px rgb(0 240 255 / 0.14);
+  }
+
+  .hud-badge--lossy {
+    border-color: rgb(255 0 60 / 0.3);
+    background-color: rgb(255 0 60 / 0.07);
+    color: var(--c-text-2);
+  }
+
+  .hud-glow-crimson {
+    box-shadow: 0 0 16px rgb(255 0 60 / 0.22);
+  }
+
+  .hud-glow-cyan {
+    box-shadow: 0 0 16px rgb(0 240 255 / 0.22);
+  }
+
   /* Cover tiles: lift on hover and slide the play button in. The lift only
      where there is a real hover - a tap mustn't leave a tile floating. */
   .tile {

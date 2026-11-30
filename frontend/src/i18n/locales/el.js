@@ -1211,6 +1211,8 @@ export default {
     moreControls: 'Περισσότερα στοιχεία ελέγχου',
     closePlayer: 'Κλείσιμο αναπαραγωγής',
     closeNowPlaying: 'Κλείσιμο αναπαραγωγής',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Ουρά',
     upNext: 'Επόμενα',
     hideUpNext: 'Απόκρυψη επόμενων',
@@ -1272,6 +1274,7 @@ export default {
     sleepOff: 'Απενεργοποίηση χρονοδιακόπτη',
     minutesLeft: '{count} λεπ.',
     equalizer: 'Ισοσταθμιστής',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Ενεργός',
     equalizerOff: 'Ανενεργός',
     experimental: 'Πειραματικό',
@@ -1788,6 +1791,9 @@ export default {
     playVideos: 'Αναπαραγωγή βίντεο κλιπ',
     playVideosHint:
       'Όταν ένα τραγούδι έχει βίντεο κλιπ, το «Παίζει τώρα» το δείχνει ως φόντο, σκουρόχρωμο και χωρίς ήχο — το εξώφυλλο, οι στίχοι και το τραγούδι μένουν ως έχουν.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Βίντεο κλιπ',
     musicVideos: 'Λήψη βίντεο κλιπ',
     musicVideosHint:

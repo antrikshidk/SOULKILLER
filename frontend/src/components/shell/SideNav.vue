@@ -10,8 +10,10 @@
         :title="t('nav.home')"
       >
         <AppLogo :size="28" />
-        <span class="text-display text-[19px] font-bold" :class="labelClass"
-          >Downtify</span
+        <span
+          class="text-display text-[17px] font-bold tracking-[0.14em] uppercase"
+          :class="labelClass"
+          >SOUL<span class="text-accent">KILLER</span></span
         >
       </RouterLink>
     </div>
@@ -197,10 +199,10 @@
       </button>
       <p
         v-if="version"
-        class="tabular px-3 pt-2 text-[11px] text-faint"
+        class="tabular font-mono px-3 pt-2 text-[10px] tracking-[0.1em] uppercase text-faint"
         :class="labelClass"
       >
-        Downtify {{ version }}
+        SOULKILLER // {{ version }}
       </p>
     </div>
   </aside>

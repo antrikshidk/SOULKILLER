@@ -1,11 +1,25 @@
 import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router/index'
 import { localeReady } from './i18n'
 
 import './index.css'
 import './model/theme'
 
-// Mounted once the saved language is in (a few kB, fetched on its own),
-// so the first paint is already in it - English if it can't be fetched.
-localeReady.finally(() => createApp(App).use(router).mount('#app'))
+const isHudMode =
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('hud') === '1'
+
+if (isHudMode && typeof document !== 'undefined') {
+  document.documentElement.classList.add('holo-hud-standalone')
+  import('./components/player/HoloHudApp.vue').then(({ default: HoloHudApp }) => {
+    createApp(HoloHudApp).mount('#app')
+  })
+} else {
+  import('./model/heartbeat')
+  Promise.all([
+    import('./App.vue'),
+    import('./router/index'),
+    localeReady,
+  ]).then(([{ default: App }, { default: router }]) => {
+    createApp(App).use(router).mount('#app')
+  })
+}

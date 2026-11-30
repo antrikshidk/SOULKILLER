@@ -6,12 +6,21 @@
       :title="t('discover.title')"
       :subtitle="libraryOnly ? t('libraryOnly.active') : t('discover.subtitle')"
     >
-      <UiButton variant="ghost" icon="eye" @click="hiddenOpen = true">
+      <UiSegmented
+        v-model="mode"
+        show-labels
+        :options="[
+          { value: 'feed', label: 'AUTO-RECOMMEND FEED' },
+          { value: 'artists', label: 'ARTIST GRAPH' },
+        ]"
+      />
+      <UiButton v-if="mode === 'artists'" variant="ghost" icon="eye" @click="hiddenOpen = true">
         {{
           t('discover.hiddenButton', { count: discover.blocked.value.length })
         }}
       </UiButton>
       <UiButton
+        v-if="mode === 'artists'"
         icon="refresh"
         :loading="discover.loading.value"
         :disabled="!canSuggest"
@@ -20,6 +29,10 @@
         {{ t('discover.refresh') }}
       </UiButton>
     </PageHeader>
+
+    <DiscoverFeedPanel v-if="mode === 'feed'" />
+
+    <template v-else>
 
     <div
       v-if="!library.loaded.value || (discover.loading.value && !items.length)"
@@ -203,6 +216,7 @@
         {{ libraryOnly ? t('libraryOnly.active') : t('discover.poweredBy') }}
       </p>
     </template>
+    </template>
 
     <UiModal
       :open="hiddenOpen"
@@ -275,9 +289,11 @@ import UiEmpty from '/src/components/ui/UiEmpty.vue'
 import UiInput from '/src/components/ui/UiInput.vue'
 import UiMenu from '/src/components/ui/UiMenu.vue'
 import UiModal from '/src/components/ui/UiModal.vue'
+import UiSegmented from '/src/components/ui/UiSegmented.vue'
 import UiSkeleton from '/src/components/ui/UiSkeleton.vue'
 import PageHeader from '/src/components/library/PageHeader.vue'
 import MediaTile from '/src/components/library/MediaTile.vue'
+import DiscoverFeedPanel from '/src/components/discover/DiscoverFeedPanel.vue'
 import { useDiscover } from '/src/model/discover'
 import { useLibrary } from '/src/model/library'
 import { useLikes } from '/src/model/likes'
@@ -305,6 +321,7 @@ const ui = useUi()
 const library = useLibrary()
 const likes = useLikes()
 const discover = useDiscover()
+const mode = ref('feed')
 
 const GRID =
   'grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6'

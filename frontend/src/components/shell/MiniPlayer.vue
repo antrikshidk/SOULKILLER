@@ -5,7 +5,7 @@
     <div v-if="visible" class="relative">
       <div
         ref="bar"
-        class="relative flex h-16 items-center gap-3 overflow-hidden rounded-[16px] border border-line-3 bg-glass pr-2 pl-2 shadow-float backdrop-blur-xl md:h-[76px] md:gap-5 md:rounded-[18px] md:pr-5 md:pl-3"
+        class="relative flex h-16 items-center gap-3 overflow-hidden rounded-[3px] border border-accent/40 bg-glass pr-2 pl-2 shadow-float backdrop-blur-xl md:h-[76px] md:gap-5 md:rounded-[3px] md:pr-5 md:pl-3"
         :class="{ 'adjustable-player': wide }"
         :style="grid"
         @keydown.esc="onEscape"
@@ -51,6 +51,16 @@
                     track.title
                   }}</span>
                   <ExplicitBadge v-if="track.explicit" />
+                  <span
+                    v-if="track.telemetryFormat || track.format"
+                    class="hud-badge hidden border px-1.5 py-px text-[9px] font-semibold sm:inline-block"
+                    :class="
+                      track.isLossless
+                        ? 'hud-badge--lossless'
+                        : 'hud-badge--lossy'
+                    "
+                    >{{ track.telemetryFormat || track.format }}</span
+                  >
                   <EqBars
                     v-if="player.isPlaying.value"
                     :size="10"
@@ -233,6 +243,21 @@
             :width="wide ? 'min-w-8 flex-1' : 'w-20 min-w-8'"
           />
           <UiIconButton
+            v-if="holoPip.supported"
+            data-testid="holo-pip-button"
+            :data-pip-mode="holoPip.pipMode.value"
+            icon="pip"
+            :label="
+              holoPip.pipOpen.value
+                ? t('player.closeHoloPip')
+                : t('player.holoPip')
+            "
+            :active="holoPip.pipOpen.value"
+            toggle
+            size="sm"
+            @click="holoPip.toggle()"
+          />
+          <UiIconButton
             v-if="fits('nowPlaying')"
             icon="expand"
             :label="t('player.openNowPlaying')"
@@ -306,6 +331,7 @@ import PlayerDivider from './PlayerDivider.vue'
 import { useMiniPlayerLayout } from './miniPlayerLayout'
 import { CONTROL_PRIORITY, planControls } from './playerControls'
 import { usePlayer } from '/src/model/player'
+import { useHoloPip } from '/src/model/holoPip'
 import { useDownloadManager, useProgressTracker } from '/src/model/download'
 import { useLibrary } from '/src/model/library'
 import { useLikes } from '/src/model/likes'
@@ -315,6 +341,7 @@ import { formatDuration, widestClock } from '/src/lib/format'
 import { useI18n } from '/src/i18n'
 
 const player = usePlayer()
+const holoPip = useHoloPip()
 const { showLyrics, miniPlayerLayout } = usePlayerPrefs()
 const nowPlaying = useNowPlaying()
 const { t } = useI18n()
@@ -509,6 +536,16 @@ const moreItems = computed(() => {
         action: () => likes.toggle(track.value.file),
       })
     } else if (id === 'nowPlaying') {
+      if (holoPip.supported) {
+        items.push({
+          label: holoPip.pipOpen.value
+            ? t('player.closeHoloPip')
+            : t('player.holoPip'),
+          icon: 'pip',
+          checked: holoPip.pipOpen.value,
+          action: () => holoPip.toggle(),
+        })
+      }
       items.push(
         {
           label: t('player.upNext'),

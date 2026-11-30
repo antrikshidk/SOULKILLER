@@ -1,0 +1,14 @@
+{
+  "download_dir": "",
+  "database_dir": "./data",
+  "web_gui_location": "./frontend/dist",
+  "host": "127.0.0.1",
+  "port": 80,
+  "disable_auth": true,
+  "slskd_url": "http://127.0.0.1:5030",
+  "slskd_api_key": "",
+  "ytmusic_cookies_file": "",
+  "soundcloud_cookies_file": "",
+  "auto_pip": true,
+  "hud_glass_opacity": 0.75
+}

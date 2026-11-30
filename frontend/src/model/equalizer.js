@@ -63,6 +63,8 @@ let element = null
 let context = null
 let filters = []
 let output = null
+let analyser = null
+let freqBins = null
 let failed = false
 const graphState = ref('none') // 'none' | 'suspended' | 'running' | 'error'
 
@@ -120,6 +122,13 @@ function build() {
       node = filter
     }
     node.connect(output)
+    if (typeof context.createAnalyser === 'function') {
+      analyser = context.createAnalyser()
+      analyser.fftSize = 64
+      analyser.smoothingTimeConstant = 0.72
+      freqBins = new Uint8Array(analyser.frequencyBinCount)
+      output.connect(analyser)
+    }
     output.connect(context.destination)
     context.addEventListener('statechange', () => {
       graphState.value = context.state
@@ -230,6 +239,18 @@ watch(normalizationEnabled, (on) => {
   if (on && gesture && element && !element.paused) resumeEqualizer()
   apply()
 })
+
+export function getWaveformLevels(bands = 14) {
+  if (!analyser || !freqBins || graphState.value !== 'running') return null
+  analyser.getByteFrequencyData(freqBins)
+  const out = []
+  const usable = Math.max(1, Math.min(freqBins.length, bands))
+  for (let i = 0; i < bands; i++) {
+    const idx = Math.floor((i / bands) * usable)
+    out.push((freqBins[idx] || 0) / 255)
+  }
+  return out
+}
 
 export function useEqualizer() {
   return {

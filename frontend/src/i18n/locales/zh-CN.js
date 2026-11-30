@@ -1098,6 +1098,8 @@ export default {
     moreControls: '更多控制',
     closePlayer: '关闭播放器',
     closeNowPlaying: '关闭正在播放',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: '队列',
     upNext: '接下来播放',
     hideUpNext: '隐藏接下来播放',
@@ -1157,6 +1159,7 @@ export default {
     sleepOff: '关闭定时器',
     minutesLeft: '{count} 分钟',
     equalizer: '均衡器',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: '开启',
     equalizerOff: '关闭',
     experimental: '实验功能',
@@ -1632,6 +1635,9 @@ export default {
     playVideos: '播放音乐视频',
     playVideosHint:
       '歌曲有音乐视频时，“正在播放”会将其作为背景显示，调暗且无声；封面、歌词和歌曲保持不变。',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: '音乐视频',
     musicVideos: '下载音乐视频',
     musicVideosHint:

@@ -9,12 +9,31 @@ and pulls the audio from YouTube via ``yt-dlp``.
 
 from __future__ import annotations
 
+import subprocess
+import sys
+
+if sys.platform == 'win32':
+    _CREATE_NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0x08000000)
+    _orig_popen_init = subprocess.Popen.__init__
+
+    def _silent_popen_init(self, *args, **kwargs):
+        if len(args) < 14:
+            flags = kwargs.get('creationflags') or 0
+            kwargs['creationflags'] = flags | _CREATE_NO_WINDOW
+        else:
+            args_list = list(args)
+            args_list[13] = (args_list[13] or 0) | _CREATE_NO_WINDOW
+            args = tuple(args_list)
+        return _orig_popen_init(self, *args, **kwargs)
+
+    subprocess.Popen.__init__ = _silent_popen_init
+
 import argparse
 import asyncio
 import logging
 import mimetypes
 import os
-import sys
+import shutil
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -39,6 +58,7 @@ from downtify import (
     aurral_routes,
     auth_routes,
     backup_routes,
+    discover_feed,
     doctor_ai_routes,
     doctor_routes,
     download_policy_routes,
@@ -46,6 +66,7 @@ from downtify import (
     mobile_routes,
     navidrome_ratings_routes,
     notification_routes,
+    soulseek_routes,
     spotify_companion_routes,
     storage_quota_routes,
     trash_routes,
@@ -167,6 +188,11 @@ from downtify.update_check import UpdateChecker, update_check_loop
 
 load_dotenv()
 
+if not shutil.which('ffmpeg'):
+    _spotdl_bin = Path.home() / '.spotdl'
+    if (_spotdl_bin / 'ffmpeg.exe').is_file():
+        os.environ['PATH'] = f"{_spotdl_bin}{os.pathsep}{os.environ.get('PATH', '')}"
+
 
 class _Server(Server):
     """Close tracked WebSockets before uvicorn waits on open connections.
@@ -207,18 +233,36 @@ class _InterceptHandler(logging.Handler):
 
 
 def _setup_logging(level: str) -> None:
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, 'w', encoding='utf-8')
+    headless = sys.stderr is None or getattr(sys.stderr, 'name', '') == os.devnull
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, 'w', encoding='utf-8')
+    DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+    log_file = str(DATABASE_DIR / 'soulkiller.log')
+    log_fmt = (
+        '<green>{time:YYYY-MM-DD HH:mm:ss}</green> | '
+        '<level>{level: <8}</level> | '
+        '<cyan>{name}</cyan> - '
+        '<level>{message}</level>'
+    )
+
     logger.remove()
     logger.add(
-        sys.stderr,
-        format=(
-            '<green>{time:YYYY-MM-DD HH:mm:ss}</green> | '
-            '<level>{level: <8}</level> | '
-            '<cyan>{name}</cyan> - '
-            '<level>{message}</level>'
-        ),
+        log_file,
+        format=log_fmt,
         level=level.upper(),
-        colorize=None,
+        colorize=False,
+        rotation='5 MB',
+        retention=2,
     )
+    if not headless:
+        logger.add(
+            sys.stderr,
+            format=log_fmt,
+            level=level.upper(),
+            colorize=None,
+        )
     logging.basicConfig(handlers=[_InterceptHandler()], level=0, force=True)
     # Explicitly override uvicorn's loggers before it starts — uvicorn will
     # still write to these logger names, and we want them flowing through
@@ -240,7 +284,7 @@ DATABASE_DIR = Path(os.getenv('DATABASE_DIR', '/data'))
 WEB_GUI_LOCATION = os.getenv('WEB_GUI_LOCATION', '/downtify/frontend/dist')
 #: ``Cache-Control`` for the hashed files under ``assets/``.
 IMMUTABLE_ASSET = 'public, max-age=31536000, immutable'
-DEFAULT_HOST = os.getenv('HOST', '0.0.0.0')
+DEFAULT_HOST = os.getenv('HOST', '127.0.0.1')
 # Where the server listens, for the LAN announcement; set by main().
 _LISTEN: dict[str, Any] = {
     'host': DEFAULT_HOST,
@@ -656,7 +700,15 @@ def build_app() -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         loop = asyncio.get_running_loop()
+        soulseek_routes.mark_boot()
         start_catalog_worker()
+        if not soulseek_routes.desktop_mode_enabled():
+            api.spawn_task(
+                soulseek_routes.heartbeat_watchdog(),
+                name='heartbeat-watchdog',
+            )
+        else:
+            logger.info('SOULKILLER // Desktop mode active: idle watchdog disabled')
         api.state.loop = loop
         api.state.download_semaphore = asyncio.Semaphore(
             api._clamp_parallel_downloads(
@@ -816,13 +868,18 @@ def build_app() -> FastAPI:
 
     app = FastAPI(
         lifespan=lifespan,
-        title='Downtify',
+        title='SOULKILLER',
         description=(
-            'Download your Spotify playlists and songs along with album '
-            'art and metadata in a self-hosted way via Docker.'
+            'SOULKILLER // Local netrunner audio engine with Soulseek lossless '
+            'and yt-dlp extraction.'
         ),
         version=__version__,
     )
+    @app.middleware('http')
+    async def _watchdog_activity_middleware(request: Request, call_next):
+        soulseek_routes.touch_activity(request.url.path)
+        return await call_next(request)
+
     # Per-user served bytes (Settings → Users). Added before the auth
     # middleware so it runs inside it, seeing the principal it sets.
     app.add_middleware(
@@ -976,6 +1033,8 @@ def build_app() -> FastAPI:
     app.include_router(notification_routes.router)
     app.include_router(spotify_companion_routes.router)
     app.include_router(aurral_routes.router)
+    app.include_router(soulseek_routes.router)
+    app.include_router(discover_feed.router)
 
     @app.get('/list')
     def list_downloads(request: Request, refresh: bool = False) -> list[str]:
@@ -1476,19 +1535,11 @@ def _warn_if_migrated_to_sqlite() -> None:
     )
 
 
-def main() -> None:
-    args = _parse_args()
-    _setup_logging(args.log_level)
-    if args.mode == 'auth-reset':
-        _auth_reset()
-        return None
-    if args.mode == 'db-migrate':
-        sys.exit(_db_migrate(args))
-
+def build_configured_server(host: str, port: int, source: str = 'desktop') -> tuple[_Server, asyncio.AbstractEventLoop]:
+    """Build Uvicorn _Server + ProactorEventLoop cleanly for CLI or desktop_app."""
     configure_outbound_proxy()
     _fix_mime_types()
-    port, source = resolve_port(args.port, ServerIdentity(DATABASE_DIR).port)
-    _LISTEN.update(host=args.host, port=port, source=source)
+    _LISTEN.update(host=host, port=port, source=source)
     write_runtime_port(port)
     app = build_app()
 
@@ -1499,19 +1550,28 @@ def main() -> None:
     )
     config = Config(
         app=app,
-        host=args.host,
+        host=host,
         port=port,
         loop=loop,  # type: ignore[arg-type]
-        # _setup_logging owns per-logger levels, including quiet access logs.
         log_level=None,
         log_config=None,
         workers=1,
-        # Do not wait on the SPA's keep-alive HTTP / leftover WS.
-        # A long wait is what kept answering requests after the first
-        # Ctrl+C until a second press set force_exit.
         timeout_graceful_shutdown=1,
     )
-    server = _Server(config)
+    return _Server(config), loop
+
+
+def main() -> None:
+    args = _parse_args()
+    _setup_logging(args.log_level)
+    if args.mode == 'auth-reset':
+        _auth_reset()
+        return None
+    if args.mode == 'db-migrate':
+        sys.exit(_db_migrate(args))
+
+    port, source = resolve_port(args.port, ServerIdentity(DATABASE_DIR).port)
+    server, loop = build_configured_server(args.host, port, source)
 
     def stop_for_restart() -> None:
         # serve() returns after a graceful shutdown; __main__ then starts
@@ -1519,9 +1579,10 @@ def main() -> None:
         server.should_exit = True
 
     set_restart_handler(stop_for_restart)
+    soulseek_routes.set_shutdown_handler(stop_for_restart)
 
     logger.info(
-        'Starting Downtify {} on http://{}:{}',
+        'Starting SOULKILLER {} on http://{}:{}',
         __version__,
         args.host,
         port,
@@ -1554,6 +1615,7 @@ if __name__ == '__main__':
             logger.exception('Shutdown cleanup failed')
         api.release_thread_pools()
         db_runtime.shutdown()
+        soulseek_routes._terminate_child_processes()
         if exit_code == 0 and restart_wanted():
             # A new port from Settings: the same process starts over.
             logger.info('Restarting Downtify')

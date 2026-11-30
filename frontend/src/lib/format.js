@@ -100,6 +100,28 @@ export function fileFormat(file) {
   return match ? match[1].toUpperCase() : ''
 }
 
+const LOSSLESS_CODECS = new Set(['FLAC', 'ALAC', 'WAV', 'AIFF', 'APE', 'WV'])
+
+/** Monospace telemetry format badge, e.g. `FLAC // LOSSLESS` or `MP3 // 320K`. */
+export function telemetryFormat(file, codec = '', bitrate = 0, sampleRate = 0) {
+  const ext = String(codec || fileFormat(file) || '').toUpperCase()
+  if (!ext) return ''
+  if (LOSSLESS_CODECS.has(ext)) {
+    if (Number(sampleRate) > 48000) {
+      return `${ext} // ${Math.round(Number(sampleRate) / 1000)}KHZ`
+    }
+    return `${ext} // LOSSLESS`
+  }
+  const kbps = Math.round(Number(bitrate || 0) / 1000)
+  if (kbps > 0) return `${ext} // ${kbps}K`
+  return `${ext} // AUDIO`
+}
+
+export function isLosslessFormat(file, codec = '') {
+  const ext = String(codec || fileFormat(file) || '').toUpperCase()
+  return LOSSLESS_CODECS.has(ext)
+}
+
 /** Stable pseudo-random hue for placeholder art. */
 export function hueFor(text) {
   let hash = 0

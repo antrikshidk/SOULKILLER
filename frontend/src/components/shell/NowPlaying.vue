@@ -303,9 +303,14 @@
                 class="now-playing-file hidden flex-1 items-center gap-2 lg:flex"
               >
                 <span
-                  v-if="track.format"
-                  class="rounded-md border border-white/20 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-white/75"
-                  >{{ track.format }}</span
+                  v-if="track.telemetryFormat || track.format"
+                  class="hud-badge border px-1.5 py-0.5 text-[10px] font-semibold"
+                  :class="
+                    track.isLossless
+                      ? 'hud-badge--lossless'
+                      : 'hud-badge--lossy'
+                  "
+                  >{{ track.telemetryFormat || track.format }}</span
                 >
                 <span v-if="track.size" class="text-xs text-white/55">
                   {{ formatBytes(track.size) }}

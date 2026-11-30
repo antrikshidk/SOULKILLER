@@ -1,6 +1,6 @@
 <template>
   <header
-    class="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/70"
+    class="sticky top-0 z-30 border-b border-accent/30 bg-bg/90 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/75"
   >
     <div
       class="mx-auto flex h-16 max-w-[1680px] items-center gap-2 px-4 sm:gap-3 sm:px-6 md:h-[72px] lg:px-10"

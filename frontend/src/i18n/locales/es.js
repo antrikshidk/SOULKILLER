@@ -1207,6 +1207,8 @@ export default {
     moreControls: 'Más controles',
     closePlayer: 'Cerrar reproductor',
     closeNowPlaying: 'Cerrar reproducción actual',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Cola',
     upNext: 'A continuación',
     hideUpNext: 'Ocultar a continuación',
@@ -1269,6 +1271,7 @@ export default {
     sleepOff: 'Desactivar temporizador',
     minutesLeft: '{count} min',
     equalizer: 'Ecualizador',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Activado',
     equalizerOff: 'Desactivado',
     experimental: 'Experimental',
@@ -1783,6 +1786,9 @@ export default {
     playVideos: 'Reproducir videoclips',
     playVideosHint:
       'Cuando una canción tiene videoclip, Reproduciendo lo muestra de fondo, oscurecido y sin sonido: la portada, la letra y la canción siguen igual.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Videoclips',
     musicVideos: 'Descargar videoclips',
     musicVideosHint:

@@ -55,6 +55,7 @@ import CoverArt from '../ui/CoverArt.vue'
 // resolves the release's own link, never this image.
 import { deezerImage } from '/src/lib/deezerImage'
 import { useDownloadManager } from '/src/model/download'
+import { useSoulseek } from '/src/model/soulseek'
 import { useUi } from '/src/model/ui'
 import { useI18n } from '/src/i18n'
 
@@ -70,6 +71,7 @@ const props = defineProps({
 })
 const { t } = useI18n()
 const dm = useDownloadManager()
+const soulseek = useSoulseek()
 const ui = useUi()
 const queued = ref(props.release.source === 'library')
 
@@ -99,6 +101,11 @@ const subtitle = computed(() => {
 })
 
 async function download() {
+  if (soulseek.soulseekMode.value) {
+    queued.value = true
+    await soulseek.pullAlbum(props.release)
+    return
+  }
   queued.value = true
   try {
     const count = await dm.fromURL(props.release.url)

@@ -107,7 +107,29 @@
     >
       <AppIcon name="tag" :size="16" />
     </button>
-    <div class="flex w-40 shrink-0 items-center justify-end gap-2">
+    <div class="flex w-52 shrink-0 items-center justify-end gap-2">
+      <button
+        v-if="!inLibrary"
+        type="button"
+        class="hud-badge flex h-8 items-center gap-1.5 border px-2 text-[10px] font-semibold transition-all"
+        :class="
+          slskState === 'downloading'
+            ? 'border-cyan bg-cyan/15 text-cyan'
+            : slskState === 'done'
+              ? 'border-cyan/60 bg-cyan/10 text-cyan'
+              : 'border-line-3 bg-surface-2 text-cyan hover:border-cyan hover:bg-cyan/15'
+        "
+        :disabled="slskState === 'downloading'"
+        title="Pull lossless FLAC via Soulseek (sockseek.exe)"
+        @click.stop="soulseek.pullSong(song)"
+      >
+        <AppIcon
+          :name="slskState === 'downloading' ? 'refresh' : slskState === 'done' ? 'check' : 'soulseek'"
+          :size="13"
+          :class="slskState === 'downloading' ? 'animate-spin' : ''"
+        />
+        <span>{{ slskState === 'downloading' ? 'PULLING' : slskState === 'done' ? 'FLAC OK' : 'FLAC' }}</span>
+      </button>
       <SimilarButton :artist="firstArtist" :title="song.name" filled />
       <DownloadState :song="song" />
     </div>
@@ -127,6 +149,8 @@ import SimilarButton from '../similar/SimilarButton.vue'
 import { formatDuration } from '/src/lib/format'
 import { useSongPlay } from '/src/model/songPlay'
 import { useBuyLinks } from '/src/model/buyLinks'
+import { useLibrary } from '/src/model/library'
+import { useSoulseek } from '/src/model/soulseek'
 import { buyTargetForSong } from '/src/lib/buyLinks'
 import { localCatalogRoute } from '/src/lib/library'
 import { usePlayer } from '/src/model/player'
@@ -142,6 +166,14 @@ const props = defineProps({
 const { t } = useI18n()
 const player = usePlayer()
 const buyLinks = useBuyLinks()
+const library = useLibrary()
+const soulseek = useSoulseek()
+const inLibrary = computed(() => {
+  if (props.song.source === 'library' && props.song.file) return true
+  const artist = (props.song.artists || [])[0] || props.song.artist
+  return library.hasSong(artist, props.song.name)
+})
+const slskState = computed(() => soulseek.getState(props.song))
 
 // Playing works like every other track row: a downloaded song plays in
 // full through the built-in player, anything else streams in full.

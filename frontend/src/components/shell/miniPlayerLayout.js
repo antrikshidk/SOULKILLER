@@ -6,7 +6,7 @@ const defaultLayout = [0.3, 0.4, 0.3]
 // and the close button without clipping any of them (issue #552).
 const minimums = [156, 288, 340]
 const gutter = 16
-const utilityWidth = 72
+const utilityWidth = 108
 const fixedWidth =
   minimums.reduce((sum, width) => sum + width, 0) + 2 * gutter + utilityWidth
 

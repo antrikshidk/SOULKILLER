@@ -1,14 +1,14 @@
 {
-  "name": "Downtify",
-  "short_name": "Downtify",
-  "description": "Self-hosted Spotify downloader — tracks, albums and playlists with full metadata, cover art and lyrics.",
+  "name": "SOULKILLER",
+  "short_name": "SOULKILLER",
+  "description": "SOULKILLER // Arasaka Netrunner Audio Deck — lossless Soulseek & yt-dlp extraction.",
   "start_url": "/",
   "scope": "/",
   "id": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#181818",
-  "theme_color": "#1ad05c",
+  "background_color": "#07070a",
+  "theme_color": "#ff003c",
   "icons": [
     {
       "src": "/16.png",

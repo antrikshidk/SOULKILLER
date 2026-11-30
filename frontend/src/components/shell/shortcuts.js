@@ -13,6 +13,7 @@ export const SHORTCUTS = [
   { keys: ['L'], label: 'shortcuts.lyrics', needs: 'lyrics' },
   { keys: ['Q'], label: 'shortcuts.queue' },
   { keys: ['E'], label: 'shortcuts.equalizer' },
+  { keys: ['Alt', 'P'], label: 'shortcuts.holoPip' },
   { keys: ['Ctrl', 'K'], label: 'shortcuts.search' },
   // Handled by the playlist page itself (PlaylistView).
   { keys: ['Ctrl', 'F'], label: 'shortcuts.findInPlaylist' },
@@ -47,6 +48,7 @@ export function createShortcutHandler({
   focusSearch,
   openHelp,
   goTo,
+  togglePip = () => {},
   closeModal = () => false,
   hasModal = () => false,
   lyricsEnabled = () => true,
@@ -56,6 +58,16 @@ export function createShortcutHandler({
   function onKeydown(event) {
     if (hasModal()) {
       if (event.key === 'Escape' && closeModal()) event.preventDefault()
+      return
+    }
+    if (
+      event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      event.key.toLowerCase() === 'p'
+    ) {
+      event.preventDefault()
+      togglePip()
       return
     }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {

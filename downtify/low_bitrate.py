@@ -39,6 +39,7 @@ import hashlib
 import os
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any, Callable, Iterable, Optional
 
@@ -186,13 +187,13 @@ def _row_kbps(row: dict[str, Any]) -> int:
         return 0
 
 
-def _tier(row: dict[str, Any]) -> int:
+def _tier(row: dict[str, Any], *, prefer_lossless: bool = False) -> int:
     """0 MP3 320, 1 MP3 256+, 2 other lossy 256+, 3 no bitrate listed,
-    4 lossless (only offered when asked for)."""
+    4 lossless (or -1 ahead of MP3 when prefer_lossless=True)."""
 
     ext = _extension(row.get('filename'))
     if ext in LOSSLESS_EXTENSIONS:
-        return 4
+        return -1 if prefer_lossless else 4
     kbps = _row_kbps(row)
     if not kbps:
         return 3
@@ -227,15 +228,17 @@ def pick_candidates(
     old_kbps: int,
     *,
     include_lossless: bool = False,
+    prefer_lossless: bool = False,
     min_score: int = 0,
     limit: int = CANDIDATE_LIMIT,
     avoid: Iterable[str] = (),
 ) -> list[dict[str, Any]]:
     """The copies worth offering for a file at *old_kbps*, best first:
-    MP3 320, then 256 and up, then files that list no bitrate; each a
-    good enough match (*min_score*, slskd's own gate). One per peer and
-    name, so a peer sharing the album twice is listed once. Formats in
-    *avoid* (the Formats to avoid setting) are never offered."""
+    MP3 320, then 256 and up (or lossless first when *prefer_lossless*
+    is set), then files that list no bitrate; each a good enough match
+    (*min_score*, slskd's own gate). One per peer and name, so a peer
+    sharing the album twice is listed once. Formats in *avoid* (the
+    Formats to avoid setting) are never offered."""
 
     picked: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
@@ -248,7 +251,7 @@ def pick_candidates(
     ]
     rows.sort(
         key=lambda row: (
-            _tier(row),
+            _tier(row, prefer_lossless=prefer_lossless),
             -int(row.get('match_score') or 0),
             0 if row.get('hasFreeUploadSlot', True) else 1,
             int(row.get('queueLength') or 0),
@@ -324,6 +327,7 @@ def search_candidates(
     old_kbps: int,
     *,
     include_lossless: bool = False,
+    prefer_lossless: bool = False,
     client: Any = None,
     cancel_check: Optional[Callable[[], None]] = None,
 ) -> list[dict[str, Any]]:
@@ -375,6 +379,7 @@ def search_candidates(
                 ranked,
                 old_kbps,
                 include_lossless=include_lossless,
+                prefer_lossless=prefer_lossless,
                 min_score=min_score,
                 avoid=extensions_of(settings.get('avoid_formats') or ()),
             )
@@ -570,7 +575,7 @@ def place_upgrade(old: Path, downloaded: Path) -> tuple[Path, dict[str, Any]]:
     staged = old.with_name(f'{old.stem}{UPGRADE_STAGING_MARKER}.lowbr{suffix}')
     final: Optional[Path] = None
     try:
-        shutil.copy2(downloaded, staged)
+        slskd.copy_slskd_source_safe(downloaded, staged)
         figures = check_quality(old, staged)
         transfer_tags(old, staged)
         if _length(staged) <= 0:

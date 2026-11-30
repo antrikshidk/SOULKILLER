@@ -1,4 +1,4 @@
-export default {
+﻿export default {
   artistSuggestions: {
     title: 'Artists to follow',
     listening: 'Based on your listening',
@@ -236,7 +236,7 @@ export default {
     search: 'Search for “{query}”',
     website: 'Official website',
     failed: 'Couldn’t look it up in the stores.',
-    note: 'Bandcamp passes most of each sale on to the artist. These are plain links: Downtify doesn’t sell anything or earn from them.',
+    note: 'Bandcamp passes most of each sale on to the artist. These are plain links: SOULKILLER doesn’t sell anything or earn from them.',
   },
   playlistSearch: {
     placeholder: 'Search this playlist',
@@ -251,13 +251,13 @@ export default {
     noMatchHint: 'Try other words, or another filter.',
   },
   whatsNew: {
-    title: "What's new in Downtify {version}",
-    intro: "Downtify was updated to {version}. Here's what changed:",
+    title: "What's new in SOULKILLER {version}",
+    intro: "SOULKILLER was updated to {version}. Here's what changed:",
     noHighlights:
-      'Downtify was updated to {version}. The full list of changes is on GitHub.',
+      'SOULKILLER was updated to {version}. The full list of changes is on GitHub.',
     changelog: 'Full changelog',
     gotIt: 'Got it',
-    star: 'Enjoying Downtify? Give it a star on GitHub',
+    star: 'Enjoying SOULKILLER? Give it a star on GitHub',
     reopen: "What's new",
     reopenHint:
       'The highlights of this version, and a link to its full changelog.',
@@ -357,7 +357,7 @@ export default {
       'Search YouTube Music, or paste a Spotify or YouTube Music link to a song, album or playlist.',
     step2Title: 'Download it',
     step2Body:
-      'Downtify fetches the audio and tags every file with title, artist, album, cover art and lyrics.',
+      'SOULKILLER fetches the audio and tags every file with title, artist, album, cover art and lyrics.',
     step3Title: 'Listen anywhere',
     step3Body:
       'Play it here, keep playlists in sync with Playlist Monitor, or point Jellyfin, Plex or Navidrome at your library.',
@@ -388,7 +388,7 @@ export default {
     typeSingle: 'Single',
     typeEp: 'EP',
     unsupportedLink:
-      "Downtify can't download that link. Paste a Spotify track, album or playlist, a YouTube Music link or a SoundCloud track.",
+      "SOULKILLER can't download that link. Paste a Spotify track, album or playlist, a YouTube Music link or a SoundCloud track.",
     tipSearchTitle: 'Search by name',
     tipSearchBody:
       'Type an artist, album or song — results come from YouTube Music.',
@@ -595,7 +595,7 @@ export default {
     pausedTitle: 'Downloads paused',
     pausedBody: 'No new downloads will start until resumed.',
     pausedKept:
-      'Waiting songs stay in the queue, even if Downtify restarts or is updated.',
+      'Waiting songs stay in the queue, even if SOULKILLER restarts or is updated.',
     emptyTitle: 'Nothing in the queue',
     emptyBody: 'Search for music or paste a link — downloads show up here.',
     emptyAction: 'Find music',
@@ -678,7 +678,7 @@ export default {
     noMatchesHint: 'Try another filter.',
     clearFilters: 'Clear filters',
     loadFailed: "Couldn't load the library",
-    loadFailedHint: 'Check that Downtify is running, then try again.',
+    loadFailedHint: 'Check that SOULKILLER is running, then try again.',
     maybeDeleted: 'It may have been deleted or renamed.',
     backToLibrary: 'Back to library',
     selectAll: 'Select all',
@@ -721,7 +721,7 @@ export default {
     replaceAudio: 'Use verified Deemix recordings',
     replaceAudioHint:
       'Match the exact artist, title and album. Keep music in the Deemix folder. Ambiguous matches leave originals untouched. This scan replaces audio instead of retagging it.',
-    deleteOriginals: 'Remove old Downtify audio after import',
+    deleteOriginals: 'Remove old SOULKILLER audio after import',
     deleteOriginalsHint:
       'Only remove each verified original after playlists, likes and playback references are updated. External files and sidecars are never removed.',
     replacementProgress:
@@ -733,7 +733,7 @@ export default {
     subtitle:
       'Improve music you already downloaded, instead of downloading it again.',
     intro:
-      'Downtify looks at every track in your library and repairs the ones an older version left behind — small covers, missing lyrics, incomplete tags.',
+      'SOULKILLER looks at every track in your library and repairs the ones an older version left behind — small covers, missing lyrics, incomplete tags.',
     audioNote:
       'Audio files are never replaced: this updates artwork, lyrics and tags only. A track downloaded from the wrong source stays as it is — delete it and download it again.',
     safeNote:
@@ -765,7 +765,7 @@ export default {
       'Look up tracks with no lyrics through your provider list, and embed what is found.',
     metadata: 'Refresh tags',
     metadataHint:
-      'Fill in album, album artist, release date and track number from Spotify. Only for tracks Downtify still knows the Spotify track of.',
+      'Fill in album, album artist, release date and track number from Spotify. Only for tracks SOULKILLER still knows the Spotify track of.',
     tracksAffected: { one: '{count} track', other: '{count} tracks' },
     options: 'Options',
     artworkMin: 'Upgrade artwork below',
@@ -778,7 +778,7 @@ export default {
     preferYoutube: 'Prefer YouTube Music',
     recheck: "Don't check a track again for",
     recheckHint:
-      'A track that was just looked at is skipped on the next scan. A newer Downtify always checks everything again.',
+      'A track that was just looked at is skipped on the next scan. A newer SOULKILLER always checks everything again.',
     recheckDays: { one: '{count} day', other: '{count} days' },
     recheckNever: 'Always check every track',
     start: 'Start upgrade',
@@ -804,7 +804,7 @@ export default {
       'Adds the recording’s ISRC to files that have none, only when Deezer confirms it beyond doubt.',
     isrcQuickTitle: 'ISRCs for older songs',
     isrcQuickHint:
-      'Songs downloaded before Downtify wrote ISRCs have none. An ISRC is the recording’s own code: it lets Downtify spot duplicates and the music trash recognise a file. Only codes Deezer confirms beyond doubt are added (same artist and title, length within 3 seconds); every other file is left exactly as it is. Look them up first to see the list.',
+      'Songs downloaded before SOULKILLER wrote ISRCs have none. An ISRC is the recording’s own code: it lets SOULKILLER spot duplicates and the music trash recognise a file. Only codes Deezer confirms beyond doubt are added (same artist and title, length within 3 seconds); every other file is left exactly as it is. Look them up first to see the list.',
     isrcLookupButton: 'Look up ISRCs (writes nothing)',
     isrcAddButton: 'Add ISRCs',
     acoustid: 'Add ISRCs by sound',
@@ -879,7 +879,7 @@ export default {
     estimatedNote:
       'Before {date}, the size is estimated from the dates of the songs still in the library, so songs deleted since are left out.',
     allEstimatedNote:
-      'Downtify notes the library size every hour from now on. Earlier days are estimated from the dates of the songs still in the library.',
+      'SOULKILLER notes the library size every hour from now on. Earlier days are estimated from the dates of the songs still in the library.',
     addedPerDay: 'Added per day',
     addedPerWeek: 'Added per week',
     sourcesTitle: 'By source',
@@ -918,11 +918,11 @@ export default {
     downloadedBySource: 'Downloaded by source · {size}',
     noDownloads: 'Nothing was downloaded in this period.',
     logEmptyNote:
-      'No download has been counted yet: Downtify counts them from this version on.',
+      'No download has been counted yet: SOULKILLER counts them from this version on.',
     logSinceNote: 'Downloads are counted since {date}.',
     cleanupTitle: 'Could be cleaned up',
     cleanupHint:
-      'Storage Downtify can tell is redundant or left over. Nothing is deleted from here.',
+      'Storage SOULKILLER can tell is redundant or left over. Nothing is deleted from here.',
     duplicatesTitle: 'Duplicate songs',
     duplicatesHint:
       '{exact} stored twice as the same file, {likely} likely the same song from another source. The size is what keeping only the largest copy would free.',
@@ -932,7 +932,7 @@ export default {
     },
     workingTitle: 'slskd working copies',
     workingHint:
-      'Soulseek transfers left in the slskd folder after Downtify copied them into the library.',
+      'Soulseek transfers left in the slskd folder after SOULKILLER copied them into the library.',
     workingInPlace:
       'slskd files are left in place, so the slskd folder is part of the library.',
     leftoversTitle: 'Leftover temporary files',
@@ -940,7 +940,7 @@ export default {
     orphansTitle: 'Orphaned sidecars',
     orphansHint: 'Lyrics files and album covers whose songs are gone.',
     foldersTitle: 'Folders',
-    foldersHint: 'Everything in the folders Downtify writes to, by kind.',
+    foldersHint: 'Everything in the folders SOULKILLER writes to, by kind.',
     rescan: 'Scan again',
     scanFailed: "Couldn't scan the folders.",
     scanning: 'Scanning the folders…',
@@ -1047,7 +1047,7 @@ export default {
       unavailable: 'Diagnostics are unavailable for this playlist.',
       items: {
         spotify_tracks: 'Spotify tracks',
-        downloaded: 'Downtify downloaded',
+        downloaded: 'SOULKILLER downloaded',
         physical_files: 'Physical files found',
         track_index: 'TrackIndex mappings',
         monitor_history: 'Monitor history',
@@ -1178,6 +1178,8 @@ export default {
     moreControls: 'More controls',
     closePlayer: 'Close player',
     closeNowPlaying: 'Close now playing',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Queue',
     upNext: 'Up next',
     hideUpNext: 'Hide up next',
@@ -1186,8 +1188,8 @@ export default {
     karaoke: 'Karaoke',
     karaokeWindow: 'Open in a new window',
     karaokeWindowBlocked:
-      'The browser blocked the new window. Allow pop-ups for Downtify and try again.',
-    karaokeWaiting: 'Waiting for a song from the main Downtify window',
+      'The browser blocked the new window. Allow pop-ups for SOULKILLER and try again.',
+    karaokeWaiting: 'Waiting for a song from the main SOULKILLER window',
     fullscreen: 'Full screen',
     details: 'Details',
     playing: 'Playing',
@@ -1238,6 +1240,7 @@ export default {
     sleepOff: 'Turn off timer',
     minutesLeft: '{count} min',
     equalizer: 'Equalizer',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'On',
     equalizerOff: 'Off',
     experimental: 'Experimental',
@@ -1375,7 +1378,7 @@ export default {
     watched: 'Watching',
     personalMixTitle: 'A Spotify mix made for one listener',
     personalMixBody:
-      "Daily Mixes, Discover Weekly, Release Radar and Spotify's other “made for you” playlists show your songs only to you, signed in. Downtify reads Spotify without an account, so it gets the version Spotify shows someone who isn't signed in, often with completely different songs. To keep your version, copy its songs into a playlist of your own on Spotify and use that one.",
+      "Daily Mixes, Discover Weekly, Release Radar and Spotify's other “made for you” playlists show your songs only to you, signed in. SOULKILLER reads Spotify without an account, so it gets the version Spotify shows someone who isn't signed in, often with completely different songs. To keep your version, copy its songs into a playlist of your own on Spotify and use that one.",
     personalMixWatch: 'Watch anyway',
     personalMixBadge: 'Personal mix',
     companionQueued:
@@ -1397,7 +1400,7 @@ export default {
       'Check the photo and open the profile if you’re unsure, then follow the right one.',
     userLinkTitle: 'That’s a Spotify user link, not an artist link',
     userLinkBody:
-      'open.spotify.com/user/… is a listener’s account: the playlists someone made, not an artist’s music. Downtify can’t watch it. An artist’s releases are on their artist page, open.spotify.com/artist/…, which every artist with music on Spotify has.',
+      'open.spotify.com/user/… is a listener’s account: the playlists someone made, not an artist’s music. SOULKILLER can’t watch it. An artist’s releases are on their artist page, open.spotify.com/artist/…, which every artist with music on Spotify has.',
     userLinkYours: 'Your link',
     userLinkArtist: 'Artist link',
     userLinkHint:
@@ -1565,9 +1568,9 @@ export default {
     tileSharedHint: '{size}, also in other watches, stored once',
     tileFailing: 'Failing',
     unknownNote: {
-      one: '{count} song was added before Downtify kept track of how songs got into a watch.',
+      one: '{count} song was added before SOULKILLER kept track of how songs got into a watch.',
       other:
-        '{count} songs were added before Downtify kept track of how songs got into a watch.',
+        '{count} songs were added before SOULKILLER kept track of how songs got into a watch.',
     },
     missingNote: {
       one: '{count} song this watch recorded is no longer on disk.',
@@ -1595,8 +1598,8 @@ export default {
       other: '{count} came with its first check',
     },
     periodUnknown: {
-      one: '{count} of them was recorded before Downtify kept track of how',
-      other: '{count} of them were recorded before Downtify kept track of how',
+      one: '{count} of them was recorded before SOULKILLER kept track of how',
+      other: '{count} of them were recorded before SOULKILLER kept track of how',
     },
     barsPerDay: 'New songs per day',
     barsPerWeek: 'New songs per week',
@@ -1630,7 +1633,7 @@ export default {
     body: 'The Playlist Monitor watches that brought it into your library.',
     failed: "Couldn't load where this song came from.",
     firstTitle: 'First downloaded by',
-    none: 'No watch downloaded it: it was downloaded by hand, or before Downtify kept track.',
+    none: 'No watch downloaded it: it was downloaded by hand, or before SOULKILLER kept track.',
     otherAccount: 'A watch of another account',
     backfill: 'First check',
     estimated: 'Probably',
@@ -1678,7 +1681,7 @@ export default {
     detach: 'Detach from source',
     detachTitle: 'Detach “{name}” from its source?',
     detachBody:
-      'You will be able to add and remove songs. Its songs stay as they are, but Downtify stops keeping it in step with Spotify or YouTube Music and removes its watch, if it has one.',
+      'You will be able to add and remove songs. Its songs stay as they are, but SOULKILLER stops keeping it in step with Spotify or YouTube Music and removes its watch, if it has one.',
     detached: '“{name}” can now be edited',
     by: 'by {owner}',
     sharedWithCount: {
@@ -1697,7 +1700,7 @@ export default {
   settings: {
     apps: 'Apps',
     title: 'Settings',
-    subtitle: 'How Downtify finds, downloads and tags your music.',
+    subtitle: 'How SOULKILLER finds, downloads and tags your music.',
     sections: 'Sections',
     general: 'General',
     sources: 'Audio sources',
@@ -1729,6 +1732,9 @@ export default {
     playVideos: 'Play music videos',
     playVideosHint:
       'When a song has a music video, Now playing shows it as the background, darkened and without sound — the cover, the lyrics and the song stay as they are.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Music videos',
     musicVideos: 'Download music videos',
     musicVideosHint:
@@ -1749,7 +1755,7 @@ export default {
       'Users can share their playlists with other users, or make them public. When off, every shared playlist stays hidden until you turn it back on.',
     perUserLibrary: 'Each user has their own library',
     perUserLibraryHint:
-      'Users see only the songs they downloaded, plus those of the playlists they can open. Admins still see everything. Songs nobody downloaded through Downtify (added to the folder by hand) are then only shown to admins.',
+      'Users see only the songs they downloaded, plus those of the playlists they can open. Admins still see everything. Songs nobody downloaded through SOULKILLER (added to the folder by hand) are then only shown to admins.',
     searchAlbums: 'Show albums in search results',
     searchAlbumsHint:
       'Also look up albums when searching, with an option to download the whole thing.',
@@ -1776,13 +1782,13 @@ export default {
     sourceNeedsSlskd:
       'slskd: your own slskd server, connected to the free Soulseek network. No subscription; quality is whatever people share, often FLAC or MP3 320.',
     sourceNeedsDeemix:
-      "Deemix: your own Deemix server and your own Deezer account. A free account only gets MP3 128 kbps; MP3 320 and FLAC need a paid Deezer plan. Downtify doesn't provide or bypass one.",
+      "Deemix: your own Deemix server and your own Deezer account. A free account only gets MP3 128 kbps; MP3 320 and FLAC need a paid Deezer plan. SOULKILLER doesn't provide or bypass one.",
     sourceNeedsYoutube:
       'YouTube Music and YouTube: nothing to set up. The audio is lossy (about 128–160 kbps).',
     sourceNeedsSoundcloud:
       'SoundCloud: nothing to set up, no account. Streams are usually 128–160 kbps.',
     sourceNeedsCover:
-      'Whatever the source, the cover embedded is the one Downtify fetches for the song (Settings → Downloads → Cover size).',
+      'Whatever the source, the cover embedded is the one SOULKILLER fetches for the song (Settings → Downloads → Cover size).',
     deemixTitle: 'Deemix',
     deemixHint:
       'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
@@ -1791,7 +1797,7 @@ export default {
       'Keep audio, artwork and lyrics in the shared Deemix folder, without rewriting its tags. Configure a private ARL file on the server; do not paste it here.',
     deemixUrl: 'Deemix server URL',
     deemixRemote: 'Download folder inside Deemix',
-    deemixLocal: 'Same folder inside Downtify (read-only is supported)',
+    deemixLocal: 'Same folder inside SOULKILLER (read-only is supported)',
     deemixQuality: 'Audio quality',
     slskdTitle: 'slskd',
     slskdFormats: 'Format priority',
@@ -1816,7 +1822,7 @@ export default {
     slskdUrl: 'Server URL',
     slskdKey: 'API key',
     slskdFolder: 'slskd download folder',
-    slskdFolderHint: 'The path inside the Downtify container, not on the host.',
+    slskdFolderHint: 'The path inside the SOULKILLER container, not on the host.',
     slskdTimeout: 'Total timeout',
     slskdQueuedTimeout: 'Queued timeout',
     slskdTimeoutHint:
@@ -1852,7 +1858,7 @@ export default {
       'On: tag files in place and keep them. Off: copy and tag in Downloads, then remove the source after a successful import. Copy, tagging or verification failures keep the source.',
     slskdKeepCover: "Keep the file's own cover when it's bigger",
     slskdKeepCoverHint:
-      "Shared files often carry the album's full-size artwork. On: an slskd file keeps its own cover when it's larger than the one Downtify fetches (Spotify, YouTube Music). Off: the fetched cover always replaces it.",
+      "Shared files often carry the album's full-size artwork. On: an slskd file keeps its own cover when it's larger than the one SOULKILLER fetches (Spotify, YouTube Music). Off: the fetched cover always replaces it.",
     youtubeTitle: 'YouTube',
     cookies: 'YouTube cookies',
     cookiesHint:
@@ -1877,7 +1883,7 @@ export default {
     cookiesSignedOutHint:
       'YouTube no longer accepts these cookies. Sign in to YouTube in a private window, export a new cookies.txt, close the window and upload the file here.',
     cookiesKeepAliveHint:
-      'Downtify keeps these cookies signed in by refreshing them every few minutes. Export them from a private window and close it afterwards: a browser tab left open rotates them and signs this copy out.',
+      'SOULKILLER keeps these cookies signed in by refreshing them every few minutes. Export them from a private window and close it afterwards: a browser tab left open rotates them and signs this copy out.',
     audioGroup: 'Audio',
     format: 'Format',
     formatHint: 'Files downloaded from YouTube are converted to this format.',
@@ -2043,7 +2049,7 @@ export default {
     ratingsFirstRows: 'Showing the first {count} songs.',
     navidromeTitle: 'Navidrome',
     navidromeHint:
-      'Mirror downloaded playlists into Navidrome. Its music folder must include Downtify’s downloads.',
+      'Mirror downloaded playlists into Navidrome. Its music folder must include SOULKILLER’s downloads.',
     navidromeEnabled: 'Use Navidrome',
     navidromeEnabledHint: 'Needs the server URL, a username and a password.',
     navidromeUrl: 'Server URL',
@@ -2052,7 +2058,7 @@ export default {
     navidromeAdminUser: 'Admin username',
     navidromeAdminPassword: 'Admin password',
     navidromeAdminHint:
-      'Optional — lets Downtify start a library scan so new songs show up sooner.',
+      'Optional — lets SOULKILLER start a library scan so new songs show up sooner.',
     test: {
       connection_not_deemix: 'The server is not a compatible Deemix instance.',
       quality_unavailable:
@@ -2060,12 +2066,12 @@ export default {
       button: 'Test connection',
       testing: 'Testing…',
       needFields: 'Fill in the fields above first.',
-      requestFailed: "The test couldn't run. Is Downtify still reachable?",
+      requestFailed: "The test couldn't run. Is SOULKILLER still reachable?",
       connected: 'Connected to {server}.',
       unknown: 'Unexpected answer from the test ({code}).',
       config_missing: 'Fill in the required fields first.',
       connection_unreachable:
-        "Can't reach {url}. Check the address, and that the server is running and reachable from Downtify.",
+        "Can't reach {url}. Check the address, and that the server is running and reachable from SOULKILLER.",
       connection_timeout: "{url} didn't answer in time.",
       connection_bad_url:
         'That address is not valid. Start it with http:// or https://.',
@@ -2082,9 +2088,9 @@ export default {
       soulseek_ok: 'slskd is logged in to Soulseek.',
       soulseek_offline:
         "slskd isn't logged in to Soulseek. It will find nothing until it is.",
-      folder_ok: 'Downtify can read {detail}.',
+      folder_ok: 'SOULKILLER can read {detail}.',
       folder_missing:
-        "Downtify can't read {detail}. That must be the folder slskd downloads into, mounted in this container.",
+        "SOULKILLER can't read {detail}. That must be the folder slskd downloads into, mounted in this container.",
       scan_ok: 'This account can start library scans.',
       scan_not_admin:
         "This account can't start library scans — Navidrome only lets admins. Fill in the admin username and password so new songs show up sooner.",
@@ -2098,13 +2104,13 @@ export default {
     doctor: 'Doctor',
     navidromeM3uImport: 'Let Navidrome import the M3U playlists',
     navidromeM3uImportHint:
-      'Navidrome turns each M3U Downtify writes into a playlist with its cover. With this on, Downtify doesn’t create a second one through the API.',
+      'Navidrome turns each M3U SOULKILLER writes into a playlist with its cover. With this on, SOULKILLER doesn’t create a second one through the API.',
     discoverNavidromePlays: 'Use Navidrome plays in Discover',
     discoverNavidromePlaysHint:
       "What this Navidrome account plays and stars counts in Discover's suggestions, for admins (Navidrome only tells an account's own plays).",
     navidromeScanWhenIdle: 'Wait for scans until nobody is listening',
     navidromeScanWhenIdleHint:
-      'While any Navidrome app is playing, the scan Downtify starts after downloads waits, checked every minute, so playback isn’t interrupted. New songs show up in Navidrome once playback stops.',
+      'While any Navidrome app is playing, the scan SOULKILLER starts after downloads waits, checked every minute, so playback isn’t interrupted. New songs show up in Navidrome once playback stops.',
     navidromePublic: 'Make Navidrome playlists public',
     primaryLibrary: 'Primary library folder',
     primaryLibraryHint:
@@ -2115,7 +2121,7 @@ export default {
       'Keep extracted artwork on disk so the library loads faster. Uses extra space.',
     reconcile: 'Fix library paths',
     reconcileHint:
-      'Moved or renamed files outside Downtify? This updates the paths it stored, and rewrites M3U and Navidrome playlists when those are on.',
+      'Moved or renamed files outside SOULKILLER? This updates the paths it stored, and rewrites M3U and Navidrome playlists when those are on.',
     reconcileButton: 'Fix paths',
     reconcilePaths: {
       one: 'Updated {count} path.',
@@ -2137,7 +2143,7 @@ export default {
       'Folders of audio you already have. Files stay where they are. Sync reads tags, fetches lyrics and a cover when missing — the same extras a download would — and files them under matching artists. In Docker, use the path inside the container and mount the host folder.',
     externalLibraryFolder: 'Folder',
     externalLibraryFolderHint:
-      'The path inside the Downtify container, not on the host.',
+      'The path inside the SOULKILLER container, not on the host.',
     externalLibraryPlaceholder: '/music/collection',
     externalLibraryAdd: 'Add folder',
     externalLibraryRemove: 'Remove folder',
@@ -2184,7 +2190,7 @@ export default {
     version: 'Version {version}',
     upToDate: 'Up to date',
     source: 'Source code',
-    sourceHint: 'Downtify is open source.',
+    sourceHint: 'SOULKILLER is open source.',
     docs: 'Documentation',
     docsHint: 'Setup, settings and the API reference.',
     openDocs: 'Open docs',
@@ -2198,7 +2204,7 @@ export default {
     networkHint: 'How this server can be reached. Only admins see this.',
     experimental: 'Experimental',
     experimentalHint:
-      'Mobile apps are still being built. The Android app has no release yet, and how pairing and streaming work may still change between Downtify versions.',
+      'Mobile apps are still being built. The Android app has no release yet, and how pairing and streaming work may still change between SOULKILLER versions.',
   },
   shortcuts: {
     title: 'Keyboard shortcuts',
@@ -2221,7 +2227,7 @@ export default {
     help: 'Show shortcuts',
   },
   auth: {
-    signInTitle: 'Sign in to Downtify',
+    signInTitle: 'Sign in to SOULKILLER',
     signInBody: 'Sign in with your username and password.',
     signInBodyOidcOnly: 'Sign in with your identity provider.',
     username: 'Username',
@@ -2235,7 +2241,7 @@ export default {
     tooMany: 'Too many attempts. Wait a few minutes and try again.',
     forgotHint:
       'Forgot the admin password? Run “python main.py auth-reset” on the server.',
-    noticeTitle: 'Downtify now has user accounts',
+    noticeTitle: 'SOULKILLER now has user accounts',
     noticeBody:
       'Everyone signs in with a username and password now, and an admin can add accounts for other people in Settings → Users. Sign in with:',
     noticeKeptPassword: 'the password you set before',
@@ -2244,7 +2250,7 @@ export default {
   },
   companion: {
     title: 'Spotify companion',
-    hint: "Lets watches follow your own version of Spotify's personal mixes (Daily Mix, Discover Weekly, mood mixes…), not the generic one Downtify sees signed out. The companion is a browser extension that reads them in a browser you're signed in to Spotify in, on your computer or in a browser container on your server. Your Spotify sign-in stays in that browser.",
+    hint: "Lets watches follow your own version of Spotify's personal mixes (Daily Mix, Discover Weekly, mood mixes…), not the generic one SOULKILLER sees signed out. The companion is a browser extension that reads them in a browser you're signed in to Spotify in, on your computer or in a browser container on your server. Your Spotify sign-in stays in that browser.",
     enable: 'Read personal mixes with the companion',
     enableHint:
       "While on, personal mixes are never read signed out: if the companion can't read them, they wait.",
@@ -2314,13 +2320,13 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: 'Let Aurral download music through Downtify. Optional: nothing changes until you turn it on.',
-    enable: 'Let Aurral download through Downtify',
+    hint: 'Let Aurral download music through SOULKILLER. Optional: nothing changes until you turn it on.',
+    enable: 'Let Aurral download through SOULKILLER',
     enableHint:
-      "Aurral's Downtify plugin can then search here and get songs and albums. Its downloads go to a folder of their own, not your library, and are deleted once Aurral has them.",
+      "Aurral's SOULKILLER plugin can then search here and get songs and albums. Its downloads go to a folder of their own, not your library, and are deleted once Aurral has them.",
     key: 'Key for Aurral',
     keyHint:
-      "Paste it into the Downtify plugin's settings in Aurral, with this server's address. It is listed under Paired apps, where you can revoke it.",
+      "Paste it into the SOULKILLER plugin's settings in Aurral, with this server's address. It is listed under Paired apps, where you can revoke it.",
     makeKey: 'Make a key',
     plugin: 'The Aurral plugin',
     keyOnce: "Copy it now: it isn't shown again.",
@@ -2329,7 +2335,7 @@ export default {
   },
   apps: {
     serverGroup: 'This server',
-    serverGroupHint: 'How the Downtify apps see this server.',
+    serverGroupHint: 'How the SOULKILLER apps see this server.',
     serverName: 'Server name',
     serverNameHint:
       'Shown in the apps and when they look for servers on your network.',
@@ -2349,7 +2355,7 @@ export default {
     signOutEverywhereTitle: 'Sign out everywhere?',
     pairTitle: 'Pair a phone',
     pairBody:
-      'In the Downtify app, choose “Scan the code” and point the camera here.',
+      'In the SOULKILLER app, choose “Scan the code” and point the camera here.',
     qrLabel: 'QR code for pairing',
     orTypeCode: 'or type this code',
     expiresIn: 'Expires in {time}',
@@ -2364,7 +2370,7 @@ export default {
       'Unpairs every app of yours and signs out every browser you’re signed in to, this one too.',
     signOutEverywhereBody:
       'Your paired apps have to be paired again, and you’ll have to sign in again in every browser.',
-    androidGroup: 'Downtify for Android',
+    androidGroup: 'SOULKILLER for Android',
     androidHint:
       'An app that browses and plays your library straight from this server.',
     androidBody:
@@ -2372,7 +2378,7 @@ export default {
     androidUnreleased:
       'No version has been published yet: the app is still in development, so there is nothing to install for now.',
     androidRepo: 'See the repository',
-    iosGroup: 'Downtify for iOS',
+    iosGroup: 'SOULKILLER for iOS',
     iosHint:
       'An iPhone and iPad app that browses and plays your library straight from this server.',
     iosBody:
@@ -2433,7 +2439,7 @@ export default {
     restore: 'Restore',
     fromFile: 'Restore a backup file',
     fromFileHint:
-      'Load a backup from this or another Downtify, for example into a fresh install. Watches this install already has are left alone.',
+      'Load a backup from this or another SOULKILLER, for example into a fresh install. Watches this install already has are left alone.',
     part_settings: 'Settings',
     part_watches: 'Watches',
     part_songs: 'Re-download songs missing from the library',
@@ -2467,7 +2473,7 @@ export default {
     channel_webhookHint:
       'A JSON POST to any address. An Apprise API /notify address works as it is.',
     channelOn: 'Use this channel',
-    discordMode: 'How Downtify connects',
+    discordMode: 'How SOULKILLER connects',
     discordModeHint:
       'Webhook: send only. Bot: send and answer commands; needs a bot from the Discord Developer Portal invited to your server.',
     modeWebhook: 'Webhook (send only)',
@@ -2483,7 +2489,7 @@ export default {
       'Where the bot posts and answers. In Discord, turn on Developer Mode, then right-click the channel → Copy channel ID.',
     commands: 'Answer commands',
     commandsHint:
-      'The commands only read: nobody in Discord can start, stop or change anything in Downtify.',
+      'The commands only read: nobody in Discord can start, stop or change anything in SOULKILLER.',
     allowedUsers: 'Allowed users',
     allowedUsersHint:
       'Discord user IDs that may use the commands, separated by spaces. Empty: everyone in the channel.',
@@ -2540,7 +2546,7 @@ export default {
   },
   port: {
     label: 'Port',
-    hint: 'The port Downtify listens on. It applies when the server starts, or right away with “Save and restart”.',
+    hint: 'The port SOULKILLER listens on. It applies when the server starts, or right away with “Save and restart”.',
     locked: 'Set by {source} on the server. Remove it to choose the port here.',
     save: 'Save',
     saveRestart: 'Save and restart',
@@ -2549,18 +2555,18 @@ export default {
     saved: 'Port {port} saved for the next start',
     invalid: 'Use a port from {min} to {max}',
     dockerWarning:
-      'Downtify runs in Docker: change the port mapping to the same port (ports: NEW:NEW) and recreate the container, or use network_mode: host - otherwise Downtify becomes unreachable. Setting DOWNTIFY_PORT puts the old port back.',
+      'SOULKILLER runs in Docker: change the port mapping to the same port (ports: NEW:NEW) and recreate the container, or use network_mode: host - otherwise SOULKILLER becomes unreachable. Setting DOWNTIFY_PORT puts the old port back.',
     proxyWarning:
-      'You reach Downtify through another address (a reverse proxy or a port mapping): point it at the new port too.',
+      'You reach SOULKILLER through another address (a reverse proxy or a port mapping): point it at the new port too.',
     confirmTitle: 'Restart on port {port}?',
     confirmBody:
       'Downloads in progress are stopped, and every page and app reconnects on the new port.',
     restartingTitle: 'Restarting on port {port}',
     restartingBody:
-      'Waiting for Downtify to come back… This page opens the new address by itself.',
+      'Waiting for SOULKILLER to come back… This page opens the new address by itself.',
     unreachable:
-      'Downtify didn’t answer on the new port yet. Try the new address, or check the server’s logs.',
-    openNew: 'Downtify is restarting. Open it at its new address:',
+      'SOULKILLER didn’t answer on the new port yet. Try the new address, or check the server’s logs.',
+    openNew: 'SOULKILLER is restarting. Open it at its new address:',
   },
   account: {
     title: 'Account',
@@ -2584,7 +2590,7 @@ export default {
     needsAdmin: 'Only an admin can do that',
     defaultPasswordTitle: 'Change the default password',
     defaultPasswordBody:
-      '{name} is signed in with the default password, which anyone who knows Downtify knows. Change it in Settings → General.',
+      '{name} is signed in with the default password, which anyone who knows SOULKILLER knows. Change it in Settings → General.',
     later: 'Later',
     changePassword: 'Change password',
   },
@@ -2796,7 +2802,7 @@ export default {
     kicker: 'Podcast',
     notFound: 'This show is no longer subscribed to',
     noEpisodesTitle: 'No episodes yet',
-    noEpisodesBody: 'Downtify checks this feed on its own schedule.',
+    noEpisodesBody: 'SOULKILLER checks this feed on its own schedule.',
     download: 'Download episode',
     downloadFailed: 'The episode could not be downloaded',
     played: 'Played',
@@ -2922,7 +2928,7 @@ export default {
     },
     title: 'Doctor',
     intro:
-      'Newer versions of Downtify fix problems from then on, but files and playlists written by an older version keep the old shape. The Doctor finds that leftover state and repairs what it can prove is safe.',
+      'Newer versions of SOULKILLER fix problems from then on, but files and playlists written by an older version keep the old shape. The Doctor finds that leftover state and repairs what it can prove is safe.',
     checkup: 'Health check',
     checkupHint:
       'Looks at slskd leftovers, duplicate songs and playlists, and what Navidrome shows. Changes nothing.',
@@ -3003,7 +3009,7 @@ export default {
       hint: 'Let an AI assistant such as Claude go through the Doctor’s findings with you. Tell it in plain words what you want: it explains each group and suggests what to do, and you decide.',
       helper: 'AI helper',
       offHint:
-        'Off. Start it when you want help. It stops by itself after 2 hours without use, and when Downtify restarts.',
+        'Off. Start it when you want help. It stops by itself after 2 hours without use, and when SOULKILLER restarts.',
       connected:
         'On · {client} is connected · stops after {minutes} min without use',
       waitingForAi:
@@ -3042,7 +3048,7 @@ export default {
       firstHint:
         'Paste this to get started, then say what you want in your own words.',
       firstMessage:
-        'Use the downtify-doctor tools to help me clean up my Downtify library. Start with get_overview (run a health check if it is old), then tell me in plain words what the Doctor found in each section. Go through one section at a time: for each finding, explain what is in it, what differs, and what you recommend. Do not apply anything: make suggestions so I can review them in Downtify.',
+        'Use the downtify-doctor tools to help me clean up my SOULKILLER library. Start with get_overview (run a health check if it is old), then tell me in plain words what the Doctor found in each section. Go through one section at a time: for each finding, explain what is in it, what differs, and what you recommend. Do not apply anything: make suggestions so I can review them in SOULKILLER.',
       canApply: 'Let the assistant apply what you agree to in the chat',
       canApplyHint:
         'Off: you press Apply here. On: once you say yes in the chat, the assistant may apply those suggestions itself. Turns off again whenever the helper starts.',
@@ -3075,7 +3081,7 @@ export default {
       andMore: 'and {count} more',
       ndRemoved: 'Removed',
       ndImport:
-        'Also turns on “Let Navidrome import the M3U playlists”, so Downtify stops creating a second copy.',
+        'Also turns on “Let Navidrome import the M3U playlists”, so SOULKILLER stops creating a second copy.',
       lockedHint:
         'A repair changed this section. Run the health check again before applying these.',
       section: {
@@ -3086,7 +3092,7 @@ export default {
       },
       ndKind: {
         import: 'Imported from an M3U',
-        downtify: 'Downtify’s copy',
+        downtify: 'SOULKILLER’s copy',
         other: 'Other',
       },
     },
@@ -3119,13 +3125,13 @@ export default {
       libraryHint: 'What the storage page counts as slskd songs.',
       leftover: 'Leftovers',
       leftoverHint: 'Copies the slskd check above compares with the library.',
-      unlisted_audio: 'Audio Downtify doesn’t know',
+      unlisted_audio: 'Audio SOULKILLER doesn’t know',
       unlisted_audioHint:
         'Never imported, or kept after a failed import. Not in the library and not counted anywhere else.',
       other: 'Other files',
       otherHint: 'Covers, lyrics and anything else that isn’t a song.',
       otherKinds: 'Other files by type:',
-      unlisted_audioList: 'Largest audio files Downtify doesn’t know',
+      unlisted_audioList: 'Largest audio files SOULKILLER doesn’t know',
       otherList: 'Largest other files',
       units:
         'Sizes count 1 GB as 1024³ bytes; some file browsers count 1000³, so the same folder can show a bigger number there.',
@@ -3174,11 +3180,11 @@ export default {
     navidromeFixBody:
       'The playlists marked “will be removed” are deleted ({count}), then Navidrome rescans.',
     navidromeFixImport:
-      'Downtify also stops creating its own copy of playlists Navidrome imports.',
+      'SOULKILLER also stops creating its own copy of playlists Navidrome imports.',
     navidromeSuggestImport:
-      'Navidrome imports Downtify’s M3U files (with their covers) and Downtify also creates the same playlists through the API, so each shows up twice.',
+      'Navidrome imports SOULKILLER’s M3U files (with their covers) and SOULKILLER also creates the same playlists through the API, so each shows up twice.',
     reason: {
-      m3u_and_api: 'Imported M3U and Downtify’s copy',
+      m3u_and_api: 'Imported M3U and SOULKILLER’s copy',
       imports: 'Imported twice',
       api: 'Created twice',
       name: 'Same name',
@@ -3186,7 +3192,7 @@ export default {
     },
     kind: {
       import: 'Imported from M3U',
-      downtify: 'Created by Downtify',
+      downtify: 'Created by SOULKILLER',
       other: 'Other',
     },
     willRemove: 'will be removed',
@@ -3257,7 +3263,7 @@ export default {
         'The music trash can’t take one of the copies (its folder isn’t covered, or it’s playing). Nothing was changed.',
       dedupe_replacement_pending:
         'Replace audio is still working on one of these files.',
-      doctor_not_ready: 'Downtify is still starting. Try again in a moment.',
+      doctor_not_ready: 'SOULKILLER is still starting. Try again in a moment.',
       navidrome_off: 'Navidrome isn’t set up.',
     },
   },

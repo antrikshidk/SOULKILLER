@@ -1199,6 +1199,8 @@ export default {
     moreControls: 'További vezérlők',
     closePlayer: 'Lejátszó bezárása',
     closeNowPlaying: 'Most szóló bezárása',
+    holoPip: 'Holo HUD PiP (Alt+P)',
+    closeHoloPip: 'Close Holo HUD PiP (Alt+P)',
     queue: 'Sor',
     upNext: 'Következik',
     hideUpNext: '„Következik” elrejtése',
@@ -1260,6 +1262,7 @@ export default {
     sleepOff: 'Időzítő kikapcsolása',
     minutesLeft: '{count} perc',
     equalizer: 'Hangszínszabályzó',
+    holoPip: 'Holo HUD Picture-in-Picture',
     equalizerOn: 'Be',
     equalizerOff: 'Ki',
     experimental: 'Kísérleti',
@@ -1766,6 +1769,9 @@ export default {
     playVideos: 'Videoklipek lejátszása',
     playVideosHint:
       'Ha egy dalhoz van videoklip, a Most szól háttérként mutatja, elsötétítve és hang nélkül – a borító, a dalszöveg és a dal változatlan marad.',
+    autoPip: 'Auto-open Holo HUD on app switch',
+    autoPipHint:
+      'Pop out the Cyberpunk Holo-Call mini-player when switching tabs or minimizing during playback.',
     musicVideosGroup: 'Videoklipek',
     musicVideos: 'Videoklipek letöltése',
     musicVideosHint:
