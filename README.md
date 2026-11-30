@@ -1,8 +1,26 @@
 # SOULKILLER
 
+<p align="center">
+  <img src="assets/social_preview.png" alt="SOULKILLER // Kiroshi Holo-Call HUD & Lossless Deck" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/antrikshidk/SOULKILLER/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/antrikshidk/SOULKILLER/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/antrikshidk/SOULKILLER/releases/tag/v1.0.0"><img alt="Release" src="https://img.shields.io/github/v/release/antrikshidk/SOULKILLER?color=ff2a4b&label=release"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/github/license/antrikshidk/SOULKILLER?color=00f0ff"></a>
+</p>
+
 > **Unofficial, fan-made Cyberpunk 2077-inspired local lossless music player, native Windows desktop deck, and Kiroshi Holo-Call HUD overlay.**
 
 SOULKILLER wraps a local FastAPI music server and Vue 3 netrunner interface inside a standalone Windows 10/11 desktop host (`pywebview` + Edge WebView2) paired with a native `PySide6` translucent always-on-top mini-player HUD (`SOULKILLER // HOLO-CALL`).
+
+<p align="center">
+  <img src="assets/preview_hud.png" alt="SOULKILLER Kiroshi Holo-Call HUD — 0% Transparent Glass & 50% Ghost Mode" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/preview_deck.png" alt="SOULKILLER Main Desktop Deck Interface" width="100%">
+</p>
 
 ---
 
